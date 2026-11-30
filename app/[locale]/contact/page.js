@@ -1,10 +1,10 @@
 'use client'
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { shopWhatsappLink } from '@/lib/whatsapp';
-import { MapPin, Clock, Mail, Phone, Send, Instagram, Facebook } from 'lucide-react';
+import { MapPin, Clock, Mail, Phone, Send, Instagram, Facebook, CheckCircle, X } from 'lucide-react';
 
 import Navigation from '../../../components/Navigation';
 import Footer from '../../../components/Footer';
@@ -15,6 +15,7 @@ const ContactPage = () => {
   const t = useTranslations('ContactPage');
   const locale = useLocale();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -40,7 +41,7 @@ const ContactPage = () => {
       console.log('Message saved to database successfully');
       
       // Show success message
-      alert('✅ Message sent successfully! We will get back to you soon.');
+      setShowSuccess(true);
       
       // Reset form
       setFormData({
@@ -80,6 +81,51 @@ const ContactPage = () => {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <Navigation />
+
+      <AnimatePresence>
+        {showSuccess && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowSuccess(false)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden text-center"
+              initial={{ scale: 0.9, y: 20, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.9, y: 20, opacity: 0 }}
+              transition={{ type: 'spring', damping: 22, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="h-2 bg-gradient-to-r from-yellow-400 to-yellow-500" />
+              <button
+                onClick={() => setShowSuccess(false)}
+                aria-label={t('close')}
+                className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="px-8 py-10">
+                <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-yellow-100">
+                  <CheckCircle className="h-10 w-10 text-yellow-500" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">{t('successTitle')}</h3>
+                <p className="text-gray-600 mb-8">{t('successText')}</p>
+                <button
+                  onClick={() => setShowSuccess(false)}
+                  className="px-8 py-3 bg-gradient-to-br from-yellow-400 to-yellow-500 text-gray-900 font-bold rounded-full shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95"
+                >
+                  {t('close')}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
 
       {/* Contact Information & Form */}

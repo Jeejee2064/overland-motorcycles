@@ -71,7 +71,10 @@
     "phone": "Phone",
     "message": "Message",
     "submit": "Send Message",
-    "followUs": "Follow Us"
+    "followUs": "Follow Us",
+    "successTitle": "Message sent!",
+    "successText": "Thanks for reaching out. We'll get back to you very soon.",
+    "close": "Close"
   },
     "ContactMetadata": {
     "title": "Overland Motorcycles | Contact — Adventure Motorcycle Rental Panama",

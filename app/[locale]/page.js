@@ -416,20 +416,20 @@ const HomePage = () => {
       <MountainParallax />
 
       {/* Contact Section */}
-      <section id="contact" className="relative min-h-screen py-32 overflow-hidden bg-background">
-        <motion.div style={{ y: yBg }} className="absolute inset-0 z-0">
+      <section id="contact" className="relative min-h-screen md:aspect-[3/2] flex items-center py-32 overflow-hidden bg-background">
+        <motion.div style={{ y: yBg }} className="absolute inset-x-0 top-0 -bottom-[200px] z-0">
           <Image
             src="/ready.jpg"
             alt={t('heroAlt')}
             fill
             priority
-            className="object-cover"
+            className="object-cover object-[50%_35%]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70" />
           <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/10 to-transparent" />
         </motion.div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}

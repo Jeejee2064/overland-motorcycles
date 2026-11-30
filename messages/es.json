@@ -71,7 +71,10 @@
     "phone": "Teléfono",
     "message": "Mensaje",
     "submit": "Enviar mensaje",
-    "followUs": "Síguenos"
+    "followUs": "Síguenos",
+    "successTitle": "¡Mensaje enviado!",
+    "successText": "Gracias por escribirnos. Te responderemos muy pronto.",
+    "close": "Cerrar"
   },
     "ContactMetadata": {
     "title": "Overland Motorcycles | Contacto — Alquiler de Motos de Aventura Panamá",

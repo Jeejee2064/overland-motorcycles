@@ -71,7 +71,10 @@
     "phone": "Téléphone",
     "message": "Message",
     "submit": "Envoyer",
-    "followUs": "Suivez-nous"
+    "followUs": "Suivez-nous",
+    "successTitle": "Message envoyé !",
+    "successText": "Merci de nous avoir contactés. Nous vous répondrons très bientôt.",
+    "close": "Fermer"
   },
 
   "ContactMetadata": {
