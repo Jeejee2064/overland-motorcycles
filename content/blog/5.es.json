@@ -1,0 +1,119 @@
+{
+ "id": 5,
+ "locale": "es",
+ "slug": "manejar-moto-panama-guia-practica",
+ "title": "Manejar moto en Panamá: guía práctica, de la capital a los caminos del interior",
+ "intro": "Panamá es un terreno de juego increíble para la moto: dos océanos separados por pocas horas de carretera, volcanes, selva y pueblos donde el tiempo se detuvo. Pero cada país tiene sus costumbres al manubrio. Esto es lo que les decimos a nuestros clientes antes de entregarles las llaves.",
+ "seo": {
+  "title": "Manejar moto en Panamá: guía práctica para viajeros",
+  "description": "Tráfico en la ciudad de Panamá, Interamericana, caminos del interior, lluvia, noche y gasolina: nuestros consejos para rodar en moto por Panamá con tranquilidad.",
+  "keywords": "manejar en Panamá, viajar en moto por Panamá, carreteras de Panamá en moto, consejos para manejar en Panamá"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "Lo básico"
+  },
+  {
+   "t": "p",
+   "x": "Se maneja por la derecha, las señales y los velocímetros están en kilómetros, y la señalización es la de siempre. Para navegar, aquí manda Waze: los panameños reportan en tiempo real accidentes, obras y retenes. Nuestras motos tienen soporte Quad Lock: el teléfono se engancha en un segundo y queda bien asegurado, incluso en caminos de tierra. Esa es su única función mientras rueda: usar el celular en la mano al manejar está prohibido."
+  },
+  {
+   "t": "p",
+   "x": "Sobre los documentos que debe llevar y los retenes, tenemos un artículo aparte: [Alquilar una moto en Panamá: licencia, documentos y seguro](/blog/alquilar-moto-panama-licencia-seguro)."
+  },
+  {
+   "t": "h2",
+   "x": "La ciudad de Panamá: paciencia y buen humor"
+  },
+  {
+   "t": "p",
+   "x": "La capital es la parte más exigente del viaje. El tráfico es pesado, sobre todo en hora pico, temprano en la mañana y al final de la tarde. Nuestro consejo: salga temprano, antes de las 7:00 a. m., o espere a media mañana, y salga de la ciudad de un solo tirón."
+  },
+  {
+   "t": "p",
+   "x": "Los dos corredores urbanos, el Corredor Norte y el Corredor Sur, tienen peaje y piden el Panapass. Nosotros los evitamos: en moto no es lo que buscamos. Las avenidas y las salidas de la ciudad lo llevan a todas partes, y con mucho más ambiente."
+  },
+  {
+   "t": "p",
+   "x": "Para ir hacia el oeste, dos puentes cruzan el Canal: el Puente de las Américas y el Puente Centenario. Los dos llevan a la Interamericana. La primera vez que uno cruza el Canal en moto, con los barcos pasando abajo, se queda en la memoria."
+  },
+  {
+   "t": "h2",
+   "x": "La Interamericana: la columna vertebral"
+  },
+  {
+   "t": "p",
+   "x": "Es la gran carretera que atraviesa el país de este a oeste, y la va a usar sí o sí para llegar a Coronado, Santiago, David o Chiriquí. Es ancha, está en buen estado en casi todo su recorrido y tiene estaciones de sobra."
+  },
+  {
+   "t": "p",
+   "x": "Dos cosas a tener en cuenta. Primero, hay muchos camiones: deje espacio y rebase solo con buena visibilidad. Segundo, la velocidad está muy vigilada: es la vía donde la policía pone más boletas por exceso de velocidad. Respete los letreros y baje la velocidad al pasar por los pueblos, donde el límite cae de golpe. También encontrará retenes, sobre todo en los límites entre provincias. Casi siempre basta con bajar la velocidad."
+  },
+  {
+   "t": "h2",
+   "x": "Los caminos del interior: donde pasa todo"
+  },
+  {
+   "t": "p",
+   "x": "Las carreteras más lindas del país son las pequeñas: la subida a El Valle de Antón, las curvas hacia Santa Fe, los caminos de Azuero. Suelen ser angostas, un carril por sentido, y piden atención."
+  },
+  {
+   "t": "p",
+   "x": "Cuente con huecos, sobre todo después del invierno, y con reductores de velocidad que no siempre están pintados. Perros, vacas y gallinas cruzan cuando les da la gana, y hay gente caminando por la orilla porque no hay acera. Para rebasar, es normal dar un pitazo corto para avisar, y se ve bien. La línea amarilla continua prohíbe rebasar."
+  },
+  {
+   "t": "h2",
+   "x": "La lluvia: salir temprano y parar a tiempo"
+  },
+  {
+   "t": "p",
+   "x": "En invierno, de mayo a noviembre, los aguaceros caen sobre todo en la tarde. Son fuertes y cortos. La mejor estrategia es rodar en la mañana y llegar al destino hacia las 2:00 o 3:00 p. m. Si el aguacero lo agarra en el camino, métase bajo el techo de una fonda y pida un café: por lo general, media hora después ya pasó. Los primeros minutos de lluvia son los más resbaladizos, cuando el agua levanta el aceite y el polvo del asfalto."
+  },
+  {
+   "t": "h2",
+   "x": "De noche: mejor no"
+  },
+  {
+   "t": "p",
+   "x": "Es nuestra única regla de verdad. Fuera de las ciudades, las carreteras tienen poca iluminación, los huecos no se ven, y los animales y las personas vestidas de oscuro aparecen a último momento. A veces también hay trabajos nocturnos mal señalizados en la Panamericana. Oscurece hacia las 6:30 p. m. todo el año: planifique sus etapas para llegar con luz."
+  },
+  {
+   "t": "h2",
+   "x": "La gasolina"
+  },
+  {
+   "t": "p",
+   "x": "Hay muchas estaciones en las vías principales y en los pueblos. El bombero le pone la gasolina, y es costumbre dejarle unas monedas. La tarjeta se acepta casi en todas partes, pero lleve algo de efectivo para las zonas rurales. El precio máximo lo fija el Estado, se revisa cada dos semanas y se marca por litro. Con unos 450 km de autonomía, la Himalayan le da margen, pero llene el tanque antes de meterse al interior."
+  },
+  {
+   "t": "h2",
+   "x": "Equipo y reglas"
+  },
+  {
+   "t": "p",
+   "x": "El casco es obligatorio para piloto y pasajero, y también una prenda reflectiva o de alta visibilidad. Con el alcohol, nuestra regla es sencilla: cero al manubrio. La cerveza fría queda para la noche, con la moto estacionada."
+  },
+  {
+   "t": "h2",
+   "x": "Si algo pasa"
+  },
+  {
+   "t": "p",
+   "x": "El número de emergencias es el 911, y la policía responde en el 104. Para una avería, un pinchazo o cualquier duda en el camino, llámenos: nuestro número está en su contrato. Guárdelo en su teléfono antes de salir. Y por supuesto, el WhatsApp de Overland Motorcycles está siempre abierto: estamos para ayudarle y asistirle."
+  },
+  {
+   "t": "h2",
+   "x": "Para terminar"
+  },
+  {
+   "t": "p",
+   "x": "Son muchos consejos, pero no se equivoque: rodar por Panamá es una maravilla. La gente es acogedora, el paisaje cambia cada hora y se come rico en todas partes. Vaya con calma, ruede de día y déjese sorprender."
+  },
+  {
+   "t": "p",
+   "x": "¿Listo para salir? Reserve su moto en overland-motorcycles.com."
+  }
+ ],
+ "faq": []
+}

@@ -1,0 +1,265 @@
+{
+ "id": 6,
+ "locale": "es",
+ "slug": "panama-en-moto-guia-completa",
+ "title": "Panamá en moto: la guía completa",
+ "intro": "Dos océanos a pocas horas de distancia, volcanes, selva, playas donde uno está solo en el mundo y pueblos donde el tiempo se detuvo. Panamá es uno de los terrenos de juego más lindos de Centroamérica para la moto, y uno de los más fáciles de recorrer. Esta guía reúne todo lo que hemos aprendido rodando aquí, región por región, para ayudarle a preparar su viaje.",
+ "seo": {
+  "title": "Panamá en moto: la guía completa (carreteras, temporadas, alquiler, rutas)",
+  "description": "Cuándo viajar, dónde rodar, qué moto elegir, cómo alquilar: todo lo que necesita para un viaje en moto por Panamá, región por región, con tres rutas tipo.",
+  "keywords": "viaje en moto Panamá, Panamá en moto, ruta en moto por Panamá, recorrer Panamá en moto"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "Por qué Panamá está hecho para la moto"
+  },
+  {
+   "t": "p",
+   "x": "El país es angosto y compacto. Se sale de los rascacielos de la ciudad de Panamá en la mañana, se almuerza en el fresco de un antiguo cráter y se ve el atardecer sobre el Pacífico esa misma tarde. Las distancias son razonables: desde la capital, hay unas seis horas de carretera hasta David, la gran ciudad del oeste."
+  },
+  {
+   "t": "p",
+   "x": "Las carreteras son variadas. La Interamericana, ancha y en buen estado, es la columna vertebral. A su alrededor, una red de carreteras pequeñas sube a las montañas, baja a las playas o se mete entre las colinas de la península de Azuero. Hay asfalto para rodar tranquilo, curvas para disfrutar y caminos de tierra para quienes los buscan."
+  },
+  {
+   "t": "p",
+   "x": "Y luego está todo lo demás: el dólar como moneda, gente acogedora, comida sencilla y rica en todas partes y estaciones de gasolina en todas las vías principales. En pocas palabras, un país donde uno se puede concentrar en la carretera."
+  },
+  {
+   "t": "h2",
+   "x": "Cuándo viajar"
+  },
+  {
+   "t": "p",
+   "x": "En la vertiente del Pacífico, donde están la mayoría de las rutas que recomendamos, el verano va de mediados de diciembre a mediados de abril. Cielo despejado, carreteras secas, caminos de tierra transitables: es la época ideal, y la más solicitada. En las tierras altas de Chiriquí hace más fresco y suele haber viento de diciembre a marzo."
+  },
+  {
+   "t": "p",
+   "x": "De mayo a noviembre es el invierno, la temporada de lluvias. Los aguaceros caen sobre todo en la tarde, fuertes y cortos. Rodando en la mañana, se disfruta de paisajes verdísimos y carreteras más tranquilas."
+  },
+  {
+   "t": "p",
+   "x": "Para tarifas, fechas que conviene reservar con tiempo y presupuesto en el destino, todo está en nuestro artículo [¿Cuánto cuesta alquilar una moto en Panamá?](/blog/precio-alquiler-moto-panama)."
+  },
+  {
+   "t": "h2",
+   "x": "Alquilar una moto en el país"
+  },
+  {
+   "t": "p",
+   "x": "No hace falta enviar su propia moto: alquilar en Panamá es, por mucho, la opción más sencilla. Su licencia de moto, la de su país de residencia, es válida durante 90 días desde su entrada al país. El permiso internacional de conducir no es obligatorio, pero lo recomendamos. Todo está explicado en [Alquilar una moto en Panamá: licencia, documentos y seguro](/blog/alquilar-moto-panama-licencia-seguro)."
+  },
+  {
+   "t": "p",
+   "x": "Hay dos opciones: viajar por su cuenta con la moto, o hacer uno de nuestros tours guiados, con guía, hoteles y comidas incluidos. Para elegir, lea [¿Alquiler solo o tour guiado?](/blog/alquiler-moto-o-tour-guiado-panama)."
+  },
+  {
+   "t": "h2",
+   "x": "La moto adecuada"
+  },
+  {
+   "t": "p",
+   "x": "En Panamá no se busca velocidad. Se busca una moto que aguante el calor, los tranques de la capital, los huecos y los caminos de tierra, y que siga siendo cómoda en pareja con equipaje. Por eso nuestra flota está formada por Royal Enfield Himalayan 450, equipadas con maletas laterales y top case. Explicamos esa elección, con sus defectos, en [Royal Enfield Himalayan 450: por qué la elegimos para Panamá](/blog/royal-enfield-himalayan-450-panama)."
+  },
+  {
+   "t": "h2",
+   "x": "Las grandes regiones en moto"
+  },
+  {
+   "t": "h3",
+   "x": "La ciudad de Panamá y el Canal"
+  },
+  {
+   "t": "p",
+   "x": "Casi todos los viajes empiezan aquí. La ciudad es densa y el tráfico exigente, pero vale la pena quedarse un poco: el Casco Viejo y sus fachadas coloniales, la Calzada de Amador con la ciudad al fondo, las esclusas de Miraflores donde se ven pasar los barcos. Para salir de la capital hacia el oeste, se cruza el Canal por el Puente de las Américas o el Puente Centenario. Ese primer cruce del Canal en moto es un momento que no se olvida."
+  },
+  {
+   "t": "p",
+   "x": "Al norte de la ciudad, la carretera a Gamboa bordea el Canal y se mete en la selva. Es una buena primera salida para agarrarle la mano a la moto, a menos de una hora del centro."
+  },
+  {
+   "t": "h3",
+   "x": "El Valle de Antón y las montañas de Coclé"
+  },
+  {
+   "t": "p",
+   "x": "A unas dos horas de la ciudad de Panamá, una carretera con curvas deja la Interamericana y sube a El Valle de Antón, un pueblo dentro del cráter de un antiguo volcán, a 600 metros de altura. El aire es más fresco, los jardines están llenos de flores y los senderos llevan a cascadas y miradores. Es la parada que hace olvidar el calor de la costa, y una de las carreteras de montaña más lindas cerca de la capital."
+  },
+  {
+   "t": "p",
+   "x": "Al bajar, las playas del Pacífico quedan muy cerca, de Coronado a Santa Clara. Ideal para una vuelta de dos días."
+  },
+  {
+   "t": "h3",
+   "x": "La península de Azuero"
+  },
+  {
+   "t": "p",
+   "x": "Azuero es el Panamá de las tradiciones. Chitré, Las Tablas, Pedasí: pueblos coloniales, fiestas populares, iglesias encaladas y caminos rurales entre potreros. Aquí todo va con calma, y ese es su encanto. Al sur, la costa se vuelve salvaje, con las playas de Venao y Cambutal, conocidas por el surf."
+  },
+  {
+   "t": "p",
+   "x": "En moto, Azuero se presta para una vuelta tranquila por carreteras poco transitadas, donde uno se cruza con más vacas que carros."
+  },
+  {
+   "t": "h3",
+   "x": "Veraguas: Santa Fe y Santa Catalina"
+  },
+  {
+   "t": "p",
+   "x": "Al norte de Santiago, la carretera a Santa Fe sube a montañas cubiertas de bosque, con ríos y cascadas por todas partes. Es una de las regiones menos turísticas del país, y una de las más lindas para rodar."
+  },
+  {
+   "t": "p",
+   "x": "Al sur, Santa Catalina es un pueblo surfista al final de la carretera y la puerta de entrada al Parque Nacional Coiba, uno de los mejores sitios de buceo del Pacífico. Se llega por una carretera que cruza colinas verdes antes de encontrarse con el mar."
+  },
+  {
+   "t": "h3",
+   "x": "Chiriquí: Boquete, Volcán y el golfo"
+  },
+  {
+   "t": "p",
+   "x": "Chiriquí es la región de las tierras altas. Desde David, unos 40 kilómetros bastan para subir a Boquete, pueblo de montaña rodeado de cafetales, al pie del volcán Barú. Con sus 3474 metros, es el punto más alto del país, y en los días despejados dicen que se ven los dos océanos a la vez."
+  },
+  {
+   "t": "p",
+   "x": "Al otro lado del volcán, la carretera a Volcán y Cerro Punta sube todavía más, entre cultivos de hortalizas y bosques nubosos. Allá arriba hace frío de verdad: lleve una capa abrigada."
+  },
+  {
+   "t": "p",
+   "x": "Del lado del Pacífico, Boca Chica se abre a las islas del golfo de Chiriquí, protegidas por un parque nacional marino. Un contraste impresionante con las montañas, a una hora de camino."
+  },
+  {
+   "t": "h3",
+   "x": "El cruce hacia Bocas del Toro"
+  },
+  {
+   "t": "p",
+   "x": "Es probablemente la carretera más espectacular del país. Desde el pueblo de Chiriquí, al este de David, cruza la divisoria continental, bordea el lago de la represa de Fortuna y baja por un bosque intacto hacia el Caribe, hasta el puerto de Almirante. Desde allí se llega en lancha al archipiélago de Bocas del Toro. El cambio es total: en pocas horas se pasa de la montaña al mundo caribeño."
+  },
+  {
+   "t": "p",
+   "x": "Algunos tramos pueden estar en mal estado: salga temprano, ruede de día e infórmese sobre el estado de la vía antes de salir."
+  },
+  {
+   "t": "h2",
+   "x": "Tres rutas tipo"
+  },
+  {
+   "t": "p",
+   "x": "**Cinco días: el centro y el Pacífico.** Ciudad de Panamá, El Valle de Antón, Santa Catalina, la costa de Cambutal y Las Tablas. Un buen resumen del país en una semana de vacaciones."
+  },
+  {
+   "t": "p",
+   "x": "**Siete días: selva, montaña y mar.** Gamboa y la selva del Canal, El Valle de Antón, Santa Catalina, las montañas de Santa Fe y luego la playa de Coronado antes de volver a la capital."
+  },
+  {
+   "t": "p",
+   "x": "**Doce días: de un océano al otro.** El Valle, Santa Fe, Santa Catalina, Boca Chica, Boquete y el cruce de la cordillera hasta Bocas del Toro. El gran viaje, para quien tiene tiempo."
+  },
+  {
+   "t": "p",
+   "x": "Estas rutas corresponden a nuestros tours guiados, pero también puede hacerlas por su cuenta con una moto alquilada."
+  },
+  {
+   "t": "h2",
+   "x": "Rodar en Panamá: lo esencial"
+  },
+  {
+   "t": "p",
+   "x": "Se maneja por la derecha, todo está en kilómetros y Waze es la aplicación de referencia. La capital pide paciencia en hora pico. La Interamericana es rápida pero muy vigilada. Las carreteras pequeñas guardan sorpresas: huecos, animales, gente caminando por la orilla. La regla de oro: no rodar de noche fuera de las ciudades. Todos nuestros consejos están en [Manejar moto en Panamá: guía práctica](/blog/manejar-moto-panama-guia-practica)."
+  },
+  {
+   "t": "h2",
+   "x": "La Panamericana y el Darién"
+  },
+  {
+   "t": "p",
+   "x": "Se dice a menudo que la Panamericana une Alaska con Tierra del Fuego. Es casi cierto. En Panamá, la carretera termina en Yaviza, a las puertas de la provincia de Darién, y no existe ninguna carretera hasta Colombia. El Darién no es un destino para viajar en moto: es una región aislada, donde la actividad criminal y la falta de servicios de emergencia hacen peligrosa cualquier visita. Nuestras motos se quedan en las carreteras del oeste y del centro del país, y la verdad, ahí hay material para varios viajes."
+  },
+  {
+   "t": "h2",
+   "x": "Preguntas frecuentes"
+  },
+  {
+   "t": "faq",
+   "items": [
+    {
+     "q": "¿Se necesita una licencia especial para rodar en moto en Panamá?",
+     "a": "No. Una licencia de moto vigente de su país de residencia sirve durante 90 días desde su entrada. El permiso internacional no es obligatorio, pero se recomienda."
+    },
+    {
+     "q": "¿Se puede viajar en pareja?",
+     "a": "Sí. Nuestras motos están preparadas para dos, con casco de pasajero incluido y maletas para el equipaje."
+    },
+    {
+     "q": "¿Cuál es la mejor época?",
+     "a": "El verano, de mediados de diciembre a mediados de abril. Pero el invierno tiene lo suyo: paisajes más verdes, carreteras más tranquilas y lluvia sobre todo en la tarde."
+    },
+    {
+     "q": "¿Cuántos días hay que prever?",
+     "a": "Cinco días para conocer el centro y el Pacífico, una semana para un viaje de verdad, de diez a doce días para llegar hasta Chiriquí y Bocas del Toro."
+    },
+    {
+     "q": "¿Son peligrosas las carreteras?",
+     "a": "Las vías principales están en buen estado. En las carreteras pequeñas hay que ir atento, sobre todo después de la lluvia. El riesgo principal es la noche: ruede de día y todo irá bien."
+    },
+    {
+     "q": "¿Se puede ir a Costa Rica con una moto alquilada?",
+     "a": "No, nuestras motos están matriculadas para circular únicamente en Panamá."
+    },
+    {
+     "q": "¿Hay que hablar español?",
+     "a": "Usted ya lo habla, y eso facilita mucho las cosas en los pueblos del interior."
+    },
+    {
+     "q": "¿Dónde se recoge la moto?",
+     "a": "En la ciudad de Panamá o en Playa Coronado, en la costa del Pacífico."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "¿Listo para salir?"
+  },
+  {
+   "t": "p",
+   "x": "Panamá se descubre a su propio ritmo, con el casco puesto, parando donde la carretera da ganas. Si tiene preguntas sobre su ruta, escríbanos: nos encanta hablar de eso. Y cuando esté listo, [pida su cotización en línea](/Booking)."
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Se necesita una licencia especial para rodar en moto en Panamá?",
+   "a": "No. Una licencia de moto vigente de su país de residencia sirve durante 90 días desde su entrada. El permiso internacional no es obligatorio, pero se recomienda."
+  },
+  {
+   "q": "¿Se puede viajar en pareja?",
+   "a": "Sí. Nuestras motos están preparadas para dos, con casco de pasajero incluido y maletas para el equipaje."
+  },
+  {
+   "q": "¿Cuál es la mejor época?",
+   "a": "El verano, de mediados de diciembre a mediados de abril. Pero el invierno tiene lo suyo: paisajes más verdes, carreteras más tranquilas y lluvia sobre todo en la tarde."
+  },
+  {
+   "q": "¿Cuántos días hay que prever?",
+   "a": "Cinco días para conocer el centro y el Pacífico, una semana para un viaje de verdad, de diez a doce días para llegar hasta Chiriquí y Bocas del Toro."
+  },
+  {
+   "q": "¿Son peligrosas las carreteras?",
+   "a": "Las vías principales están en buen estado. En las carreteras pequeñas hay que ir atento, sobre todo después de la lluvia. El riesgo principal es la noche: ruede de día y todo irá bien."
+  },
+  {
+   "q": "¿Se puede ir a Costa Rica con una moto alquilada?",
+   "a": "No, nuestras motos están matriculadas para circular únicamente en Panamá."
+  },
+  {
+   "q": "¿Hay que hablar español?",
+   "a": "Usted ya lo habla, y eso facilita mucho las cosas en los pueblos del interior."
+  },
+  {
+   "q": "¿Dónde se recoge la moto?",
+   "a": "En la ciudad de Panamá o en Playa Coronado, en la costa del Pacífico."
+  }
+ ]
+}

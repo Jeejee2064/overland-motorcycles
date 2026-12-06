@@ -1,0 +1,97 @@
+{
+ "id": 3,
+ "locale": "es",
+ "slug": "alquiler-moto-o-tour-guiado-panama",
+ "title": "¿Alquiler solo o tour guiado? Cómo descubrir Panamá en moto",
+ "intro": "Algunos llegan con una ruta garabateada en una libreta y ganas de perderse. Otros tienen diez días de vacaciones y quieren aprovecharlos sin pasar las noches buscando hotel. Los dos hacen viajes muy buenos. Aquí le ayudamos a elegir la opción que va con usted.",
+ "seo": {
+  "title": "Alquiler de moto o tour guiado en Panamá: ¿qué opción elegir?",
+  "description": "Alquilar una moto y viajar por su cuenta, o hacer un tour con guía, hoteles y comidas incluidos: nuestros consejos y cuatro rutas para recorrer Panamá en moto.",
+  "keywords": "tour en moto Panamá, viaje en moto por Panamá, ruta en moto Panamá con guía"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "El alquiler solo: libertad total"
+  },
+  {
+   "t": "p",
+   "x": "Usted toma la moto, arma su ruta y se detiene donde quiera. El alquiler empieza en dos días, y la Himalayan 450 sale equipada con dos maletas laterales, top case, soporte de teléfono para el GPS y dos cascos. Solo tiene que cargar su bolso."
+  },
+  {
+   "t": "p",
+   "x": "La salida puede ser desde la ciudad de Panamá o desde Playa Coronado. Nuestra oficina en la capital está en San Felipe, en pleno Casco Viejo, y abre de lunes a viernes de 10:00 a. m. a 6:00 p. m.; los fines de semana, con cita."
+  },
+  {
+   "t": "p",
+   "x": "Esta opción le conviene si:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Ya ha viajado en moto fuera de su país y le gusta improvisar.",
+    "Se maneja en español, o al menos no le da miedo hablar con las manos.",
+    "Quiere manejar su propio presupuesto de hospedaje, de la posada cerca de la playa al hotel boutique.",
+    "Le dan ganas de quedarse tres días en el mismo lugar porque le gustó."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "En cuanto al presupuesto, siete días de alquiler cuestan 899 dólares, con seguro y equipo incluidos. Aparte van la gasolina, las noches y las comidas."
+  },
+  {
+   "t": "h2",
+   "x": "El tour guiado: nos encargamos de todo"
+  },
+  {
+   "t": "p",
+   "x": "Nuestros tours se hacen con guía privado. La moto, el guía, la gasolina, los hoteles y las comidas están incluidos. No tiene nada que reservar ni que buscar, y en la noche la habitación lo está esperando. El guía conoce las rutas, los buenos lugares para comer y los desvíos que valen la pena."
+  },
+  {
+   "t": "p",
+   "x": "Esta opción le conviene si:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Es su primer viaje en moto por Centroamérica.",
+    "Tiene pocos días y quiere rodar, no planificar.",
+    "Viaja en pareja y quiere que el pasajero disfrute tanto como el piloto.",
+    "Prefiere que alguien se encargue de la logística y de los imprevistos."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Nuestros cuatro tours"
+  },
+  {
+   "t": "p",
+   "x": "**Ruta Central & Pacífico, 5 días y 4 noches, desde 2906 dólares.** Desde la ciudad de Panamá se sube a El Valle de Antón, un pueblo dentro del cráter de un antiguo volcán, y luego se baja hacia Santa Catalina, pueblo surfista y puerta de entrada al Parque Nacional Coiba. Después viene la costa salvaje de Cambutal, al sur de la península de Azuero, y Las Tablas, capital del Carnaval. Un buen formato para probar el país en una semana de vacaciones."
+  },
+  {
+   "t": "p",
+   "x": "**The Grand Panama Adventure, 7 días y 6 noches, desde 4099 dólares.** Se empieza en Gamboa, en plena selva a orillas del Canal, con una visita a una comunidad emberá, y sigue por El Valle de Antón, Santa Catalina y las montañas de Santa Fe de Veraguas, antes de bajar a la playa de Coronado y volver a la capital. Selva, cultura, montaña y mar en un mismo viaje."
+  },
+  {
+   "t": "p",
+   "x": "**The Panama Grand Loop, 10 días y 9 noches, desde 5836 dólares.** La gran vuelta hacia el oeste: El Valle, Santa Fe, luego Boca Chica y las islas del golfo de Chiriquí, Boquete con sus cafetales al pie del volcán Barú, Santa Catalina y regreso por Coronado. Es el tour para quien quiere ver la diversidad del país sin apuro."
+  },
+  {
+   "t": "p",
+   "x": "**Panama Across the Wild, 12 días y 11 noches, desde 6948 dólares.** El más completo. Pasa por El Valle, Santa Fe, Santa Catalina, Boca Chica y Boquete, y luego cruza la cordillera hasta Bocas del Toro, el archipiélago del Caribe. El Pacífico de salida, el Caribe de llegada."
+  },
+  {
+   "t": "h2",
+   "x": "¿Y si todavía no se decide?"
+  },
+  {
+   "t": "p",
+   "x": "Hágase una sola pregunta: ¿le dan ganas de preparar el viaje, o solo de vivirlo? Si la organización es parte del gusto, el alquiler solo es para usted. Si lo único que quiere es ponerse el casco y rodar, elija un tour."
+  },
+  {
+   "t": "p",
+   "x": "En los dos casos va a rodar en la misma moto, por las mismas carreteras, con las mismas ganas que tenemos de mostrarle este país que nos encanta. Escríbanos desde overland-motorcycles.com y le ayudamos a elegir."
+  }
+ ],
+ "faq": []
+}

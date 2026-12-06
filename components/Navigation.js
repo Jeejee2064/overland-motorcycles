@@ -45,6 +45,7 @@ const Navigation = () => {
     { name: t('navPanama'), href: '/Panama' },
     { name: tTours('navLabel'), href: '/motorcycle-tours' },
     { name: t('navPricing'), href: '/Pricing' },
+    { name: t('navBlog'), href: '/blog' },
     { name: t('navContact'), href: '/contact' }
   ];
 

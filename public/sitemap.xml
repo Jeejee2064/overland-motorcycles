@@ -572,4 +572,325 @@
     <priority>0.3</priority>
   </url>
 
+  <!-- Blog -->
+  <url>
+    <loc>https://overland-motorcycles.com/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/es/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/pt/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/fr/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/blog/panama-motorcycle-trip-complete-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/panama-motorcycle-trip-complete-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/panama-en-moto-guia-completa" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/panama-de-moto-guia-completo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/panama-a-moto-guide-complet" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/es/blog/panama-en-moto-guia-completa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/panama-motorcycle-trip-complete-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/panama-en-moto-guia-completa" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/panama-de-moto-guia-completo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/panama-a-moto-guide-complet" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/pt/blog/panama-de-moto-guia-completo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/panama-motorcycle-trip-complete-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/panama-en-moto-guia-completa" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/panama-de-moto-guia-completo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/panama-a-moto-guide-complet" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/fr/blog/panama-a-moto-guide-complet</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/panama-motorcycle-trip-complete-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/panama-en-moto-guia-completa" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/panama-de-moto-guia-completo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/panama-a-moto-guide-complet" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/blog/motorcycle-rental-panama-license-insurance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-panama-license-insurance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/alquilar-moto-panama-licencia-seguro" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/alugar-moto-panama-habilitacao-seguro" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/louer-moto-panama-permis-assurance" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/es/blog/alquilar-moto-panama-licencia-seguro</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-panama-license-insurance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/alquilar-moto-panama-licencia-seguro" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/alugar-moto-panama-habilitacao-seguro" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/louer-moto-panama-permis-assurance" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/pt/blog/alugar-moto-panama-habilitacao-seguro</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-panama-license-insurance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/alquilar-moto-panama-licencia-seguro" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/alugar-moto-panama-habilitacao-seguro" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/louer-moto-panama-permis-assurance" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/fr/blog/louer-moto-panama-permis-assurance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-panama-license-insurance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/alquilar-moto-panama-licencia-seguro" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/alugar-moto-panama-habilitacao-seguro" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/louer-moto-panama-permis-assurance" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/blog/motorcycle-rental-panama-prices</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-panama-prices" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/precio-alquiler-moto-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/preco-aluguel-moto-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/prix-location-moto-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/es/blog/precio-alquiler-moto-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-panama-prices" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/precio-alquiler-moto-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/preco-aluguel-moto-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/prix-location-moto-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/pt/blog/preco-aluguel-moto-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-panama-prices" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/precio-alquiler-moto-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/preco-aluguel-moto-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/prix-location-moto-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/fr/blog/prix-location-moto-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-panama-prices" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/precio-alquiler-moto-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/preco-aluguel-moto-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/prix-location-moto-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/blog/motorcycle-rental-or-guided-tour-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-or-guided-tour-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/alquiler-moto-o-tour-guiado-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/aluguel-moto-ou-tour-guiado-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/location-moto-ou-tour-guide-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/es/blog/alquiler-moto-o-tour-guiado-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-or-guided-tour-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/alquiler-moto-o-tour-guiado-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/aluguel-moto-ou-tour-guiado-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/location-moto-ou-tour-guide-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/pt/blog/aluguel-moto-ou-tour-guiado-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-or-guided-tour-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/alquiler-moto-o-tour-guiado-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/aluguel-moto-ou-tour-guiado-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/location-moto-ou-tour-guide-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/fr/blog/location-moto-ou-tour-guide-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/motorcycle-rental-or-guided-tour-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/alquiler-moto-o-tour-guiado-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/aluguel-moto-ou-tour-guiado-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/location-moto-ou-tour-guide-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/blog/royal-enfield-himalayan-450-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/royal-enfield-himalayan-450-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/es/blog/royal-enfield-himalayan-450-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/royal-enfield-himalayan-450-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/pt/blog/royal-enfield-himalayan-450-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/royal-enfield-himalayan-450-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/fr/blog/royal-enfield-himalayan-450-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/royal-enfield-himalayan-450-panama" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/royal-enfield-himalayan-450-panama" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/blog/riding-motorcycle-panama-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/riding-motorcycle-panama-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/manejar-moto-panama-guia-practica" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/pilotar-moto-panama-guia-pratico" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/rouler-moto-panama-guide-pratique" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/es/blog/manejar-moto-panama-guia-practica</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/riding-motorcycle-panama-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/manejar-moto-panama-guia-practica" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/pilotar-moto-panama-guia-pratico" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/rouler-moto-panama-guide-pratique" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/pt/blog/pilotar-moto-panama-guia-pratico</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/riding-motorcycle-panama-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/manejar-moto-panama-guia-practica" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/pilotar-moto-panama-guia-pratico" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/rouler-moto-panama-guide-pratique" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/fr/blog/rouler-moto-panama-guide-pratique</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/riding-motorcycle-panama-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/manejar-moto-panama-guia-practica" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/pilotar-moto-panama-guia-pratico" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/rouler-moto-panama-guide-pratique" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/blog/solo-female-motorcycle-travel-panama</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/solo-female-motorcycle-travel-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/viajar-sola-moto-panama-mujeres" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/viajar-sozinha-moto-panama-mulheres" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/voyager-seule-moto-panama-femmes" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/es/blog/viajar-sola-moto-panama-mujeres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/solo-female-motorcycle-travel-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/viajar-sola-moto-panama-mujeres" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/viajar-sozinha-moto-panama-mulheres" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/voyager-seule-moto-panama-femmes" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/pt/blog/viajar-sozinha-moto-panama-mulheres</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/solo-female-motorcycle-travel-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/viajar-sola-moto-panama-mujeres" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/viajar-sozinha-moto-panama-mulheres" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/voyager-seule-moto-panama-femmes" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://overland-motorcycles.com/fr/blog/voyager-seule-moto-panama-femmes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overland-motorcycles.com/blog/solo-female-motorcycle-travel-panama" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://overland-motorcycles.com/es/blog/viajar-sola-moto-panama-mujeres" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://overland-motorcycles.com/pt/blog/viajar-sozinha-moto-panama-mulheres" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overland-motorcycles.com/fr/blog/voyager-seule-moto-panama-femmes" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

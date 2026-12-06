@@ -1,0 +1,110 @@
+{
+ "id": 1,
+ "locale": "es",
+ "slug": "alquilar-moto-panama-licencia-seguro",
+ "title": "Alquilar una moto en Panamá: licencia, documentos y seguro",
+ "intro": "Es casi siempre la primera pregunta que nos hacen, incluso antes de elegir la moto: ¿puedo manejar allá? Sí, y es más sencillo de lo que parece. Esto es lo que necesita llevar para salir a la carretera en Panamá sin sorpresas en el primer retén.",
+ "seo": {
+  "title": "Alquilar una moto en Panamá: licencia, documentos y seguro",
+  "description": "Licencia, permiso internacional, seguro, depósito y equipo obligatorio: todo lo que necesita para alquilar una moto en Panamá sin sorpresas.",
+  "keywords": "alquiler de motos en Panamá, licencia de conducir Panamá turista, manejar moto en Panamá"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "Su licencia sirve, durante 90 días"
+  },
+  {
+   "t": "p",
+   "x": "Un turista puede manejar en Panamá con la licencia de su país de residencia durante 90 días. El conteo empieza con el sello de entrada en su pasaporte, no el día en que recoge la moto. Pasado ese plazo, la ley exige una licencia panameña, algo que no aplica a un viaje normal."
+  },
+  {
+   "t": "p",
+   "x": "Un detalle importante: necesita una licencia de moto vigente. La de auto no alcanza, ni para nosotros ni para su seguro."
+  },
+  {
+   "t": "p",
+   "x": "El permiso internacional de conducir no es obligatorio, pero lo recomendamos. No reemplaza su licencia, es su traducción oficial, y facilita mucho las cosas con un agente que no conoce el formato de su documento. En la mayoría de los países se tramita en pocos días, así que hágalo antes de viajar. La edad mínima para alquilar con nosotros es de 21 años."
+  },
+  {
+   "t": "h2",
+   "x": "Los documentos que debe llevar encima"
+  },
+  {
+   "t": "p",
+   "x": "En la carretera va a necesitar su pasaporte con el sello de entrada, su licencia de conducir, el permiso internacional si lo tiene, y los documentos de la moto, que le entregamos al inicio junto con el contrato. Guarde los originales en un bolsillo con cierre o en el top case, no en el fondo de una mochila."
+  },
+  {
+   "t": "p",
+   "x": "Los retenes policiales son parte del paisaje, sobre todo en los límites entre provincias. Casi siempre solo le hacen señas para que baje la velocidad. Si lo detienen, un saludo amable y los papeles a mano, y en dos minutos sigue su camino. Si el agente detecta una infracción, le entrega una boleta que luego se paga en una oficina oficial. Nada se arregla en efectivo a la orilla de la carretera."
+  },
+  {
+   "t": "h2",
+   "x": "El seguro: qué cubre y qué no"
+  },
+  {
+   "t": "p",
+   "x": "El seguro de la moto está incluido en nuestras tarifas. El detalle de las coberturas y del deducible aparece en el contrato que firma al recoger la moto, y lo revisamos con usted con calma."
+  },
+  {
+   "t": "p",
+   "x": "Su salud, en cambio, no depende del seguro de la moto. Pedimos un seguro de viaje personal que cubra accidentes y atención médica. Lea bien la letra pequeña: algunas pólizas excluyen las motos o solo las cubren si tiene la licencia correspondiente."
+  },
+  {
+   "t": "p",
+   "x": "Al iniciar el alquiler se pide un depósito reembolsable de 1000 dólares. Se le devuelve cuando entrega la moto en el mismo estado en que la recibió."
+  },
+  {
+   "t": "h2",
+   "x": "El equipo obligatorio"
+  },
+  {
+   "t": "p",
+   "x": "El casco es obligatorio para el piloto y para el pasajero, y ambos vienen incluidos en cada alquiler. El reglamento panameño también exige a los motorizados, nacionales y extranjeros, una prenda reflectiva o de alta visibilidad. Una chaqueta con franjas reflectivas sirve. Si no, un chaleco pesa casi nada y cabe en el top case."
+  },
+  {
+   "t": "p",
+   "x": "Para lo demás, traiga su propio equipo: guantes, chaqueta ventilada y botas. Hace calor, pero una caída a 60 km/h en camiseta no perdona."
+  },
+  {
+   "t": "h2",
+   "x": "Una moto para Panamá, y solo para Panamá"
+  },
+  {
+   "t": "p",
+   "x": "Nuestras motos están matriculadas para circular únicamente en Panamá, así que no se puede cruzar a Costa Rica. Con dos océanos, los volcanes de Chiriquí y los caminos de la península de Azuero, hay material de sobra para varios viajes."
+  },
+  {
+   "t": "h2",
+   "x": "Reservar sin estrés"
+  },
+  {
+   "t": "p",
+   "x": "La cancelación es gratuita hasta siete días antes del inicio del alquiler. Entre siete días y 48 horas antes se retiene el 50 % del monto. A menos de 48 horas ya no hay reembolso. ¿Quiere quedarse más tiempo? Puede extender el alquiler según disponibilidad, avisando con 24 horas de anticipación."
+  },
+  {
+   "t": "h2",
+   "x": "La lista antes de salir"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Una licencia de moto vigente de su país de residencia.",
+    "El permiso internacional de conducir, recomendado pero no obligatorio.",
+    "Un pasaporte con sello de entrada de menos de 90 días.",
+    "Un seguro de viaje que cubra la moto.",
+    "El depósito de 1000 dólares.",
+    "Una chaqueta o un chaleco reflectivo."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Eso es todo. Lo demás es carretera, y es espectacular."
+  },
+  {
+   "t": "p",
+   "x": "¿Tiene alguna duda sobre su caso? Escríbanos desde overland-motorcycles.com y le respondemos."
+  }
+ ],
+ "faq": []
+}

@@ -1,0 +1,110 @@
+{
+ "id": 1,
+ "locale": "en",
+ "slug": "motorcycle-rental-panama-license-insurance",
+ "title": "Renting a Motorcycle in Panama: License, Paperwork and Insurance",
+ "intro": "It’s almost always the first thing people ask us, even before they ask which bike to pick: am I allowed to ride there? Yes, and it’s easier than you’d think. Here’s what you need in your pocket to hit the road in Panama without any surprises at the first police checkpoint.",
+ "seo": {
+  "title": "Renting a Motorcycle in Panama: License, Documents and Insurance",
+  "description": "License, IDP, insurance, deposit and required gear: everything you need to rent a motorcycle in Panama without surprises.",
+  "keywords": "motorcycle rental Panama, driving in Panama as a tourist, Panama motorcycle license"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "Your license works for 90 days"
+  },
+  {
+   "t": "p",
+   "x": "Tourists can drive in Panama on their home-country license for 90 days. The clock starts with the entry stamp in your passport, not the day you pick up the bike. After that, Panamanian law requires a local license, which doesn’t apply to a normal trip."
+  },
+  {
+   "t": "p",
+   "x": "One detail that matters: you need a valid motorcycle license. In the US, that means your M endorsement. A car license alone won’t cut it, either for us or for your insurance."
+  },
+  {
+   "t": "p",
+   "x": "An International Driving Permit isn’t mandatory, but we recommend it. It doesn’t replace your license; it’s an official translation of it, and it makes conversations with a police officer a lot smoother. In the US, AAA issues them, usually within a few days, so take care of it before you fly. The minimum age to rent with us is 21."
+  },
+  {
+   "t": "h2",
+   "x": "Paperwork to keep on you"
+  },
+  {
+   "t": "p",
+   "x": "On the road you’ll need your passport with the entry stamp, your home license, your IDP if you have one, and the bike’s documents, which we hand you at pickup along with the rental agreement. Keep the originals in a zipped pocket or in the top case, not at the bottom of a backpack."
+  },
+  {
+   "t": "p",
+   "x": "Police checkpoints, known locally as *retenes*, are part of the landscape, especially at provincial borders. Most of the time they just wave you through to slow down. If you do get stopped, a friendly “buenos días” and your papers ready, and you’re back on the road in two minutes. If an officer writes you up, you get a ticket that you pay later at an official office. Nothing gets settled in cash on the side of the road."
+  },
+  {
+   "t": "h2",
+   "x": "Insurance: what’s covered and what isn’t"
+  },
+  {
+   "t": "p",
+   "x": "Insurance for the motorcycle is included in our rates. The exact coverage and deductible are spelled out in the agreement you sign at pickup, and we’ll walk through it with you."
+  },
+  {
+   "t": "p",
+   "x": "Your health is a separate matter. We require personal travel insurance that covers accidents and medical care. Read the fine print: some policies exclude motorcycles, or only cover them if you hold the right license."
+  },
+  {
+   "t": "p",
+   "x": "A refundable $1,000 deposit is taken at pickup. You get it back when the bike comes back in the same condition you received it."
+  },
+  {
+   "t": "h2",
+   "x": "Required gear"
+  },
+  {
+   "t": "p",
+   "x": "Helmets are mandatory for both rider and passenger, and both come with every rental. Panamanian regulations also require motorcyclists, locals and foreigners alike, to wear reflective or high-visibility clothing. A jacket with reflective strips does the job. Otherwise, a hi-vis vest weighs next to nothing and fits in the top case."
+  },
+  {
+   "t": "p",
+   "x": "For everything else, bring your own gear: gloves, a mesh jacket, boots. It’s hot, but a spill at 40 mph in a T-shirt is no joke."
+  },
+  {
+   "t": "h2",
+   "x": "A bike for Panama, and only Panama"
+  },
+  {
+   "t": "p",
+   "x": "Our motorcycles are registered for use in Panama only, so crossing into Costa Rica is off the table. Between two oceans, the volcanoes of Chiriquí and the back roads of the Azuero Peninsula, there’s plenty here for more than one trip."
+  },
+  {
+   "t": "h2",
+   "x": "Booking without stress"
+  },
+  {
+   "t": "p",
+   "x": "Cancellation is free up to seven days before your rental starts. Between seven days and 48 hours out, we keep 50% of the total. Inside 48 hours, there’s no refund. Want to stay longer? Extensions are possible depending on availability, with 24 hours’ notice."
+  },
+  {
+   "t": "h2",
+   "x": "Your checklist before you go"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A valid motorcycle license from home.",
+    "An International Driving Permit (recommended, not mandatory).",
+    "A passport with an entry stamp less than 90 days old.",
+    "Travel insurance that covers motorcycle riding.",
+    "The $1,000 deposit.",
+    "A reflective jacket or vest."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "That’s it. The rest is road, and it’s gorgeous."
+  },
+  {
+   "t": "p",
+   "x": "Got a question about your situation? Reach out through overland-motorcycles.com and we’ll get back to you."
+  }
+ ],
+ "faq": []
+}

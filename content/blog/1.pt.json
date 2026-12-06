@@ -1,0 +1,110 @@
+{
+ "id": 1,
+ "locale": "pt",
+ "slug": "alugar-moto-panama-habilitacao-seguro",
+ "title": "Alugar uma moto no Panamá: habilitação, documentos e seguro",
+ "intro": "É quase sempre a primeira pergunta que recebemos, antes até de escolher a moto: eu posso pilotar lá? Pode, e é mais simples do que parece. Veja o que você precisa levar para pegar a estrada no Panamá sem surpresa na primeira blitz.",
+ "seo": {
+  "title": "Alugar moto no Panamá: habilitação, documentos e seguro",
+  "description": "CNH, Permissão Internacional, seguro, caução e equipamento obrigatório: tudo o que você precisa para alugar uma moto no Panamá sem surpresas.",
+  "keywords": "aluguel de moto no Panamá, dirigir no Panamá com CNH, viagem de moto Panamá"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "Sua CNH vale por 90 dias"
+  },
+  {
+   "t": "p",
+   "x": "Turista pode dirigir no Panamá com a habilitação do país onde mora durante 90 dias. A contagem começa no carimbo de entrada do passaporte, não no dia em que você retira a moto. Depois disso, a lei exige uma habilitação panamenha, o que não se aplica a uma viagem normal."
+  },
+  {
+   "t": "p",
+   "x": "Um detalhe importante: é preciso ter habilitação de moto válida, ou seja, categoria A na CNH. Só a categoria B não serve, nem para nós, nem para o seu seguro."
+  },
+  {
+   "t": "p",
+   "x": "A Permissão Internacional para Dirigir não é obrigatória, mas a gente recomenda. Ela não substitui a CNH, é uma tradução oficial dela, e facilita muito a conversa com um policial que não lê português. No Brasil, ela é emitida pelo Detran, então resolva isso antes de embarcar. A idade mínima para alugar com a gente é 21 anos."
+  },
+  {
+   "t": "h2",
+   "x": "Os documentos para levar com você"
+  },
+  {
+   "t": "p",
+   "x": "Na estrada você vai precisar do passaporte com o carimbo de entrada, da CNH, da Permissão Internacional se tiver, e dos documentos da moto, que entregamos na retirada junto com o contrato. Guarde os originais num bolso com zíper ou no top case, não no fundo da mochila."
+  },
+  {
+   "t": "p",
+   "x": "As blitze da polícia, os famosos *retenes*, fazem parte da paisagem, principalmente nas divisas entre províncias. Na maioria das vezes, só pedem para reduzir a velocidade. Se você for parado, um “buenos días” simpático e os documentos à mão resolvem tudo em dois minutos. Se o agente constatar uma infração, ele entrega uma multa que depois é paga num escritório oficial. Nada se resolve em dinheiro na beira da estrada."
+  },
+  {
+   "t": "h2",
+   "x": "O seguro: o que cobre e o que não cobre"
+  },
+  {
+   "t": "p",
+   "x": "O seguro da moto está incluído nas nossas tarifas. O detalhe das coberturas e da franquia está no contrato que você assina na retirada, e a gente repassa tudo com você com calma."
+  },
+  {
+   "t": "p",
+   "x": "Já a sua saúde não depende do seguro da moto. Pedimos um seguro viagem pessoal que cubra acidentes e atendimento médico. Leia as letras miúdas: algumas apólices excluem moto, ou só cobrem se você tiver a habilitação correspondente."
+  },
+  {
+   "t": "p",
+   "x": "Na retirada é cobrado um depósito caução reembolsável de 1.000 dólares. Ele volta para você quando a moto é devolvida no mesmo estado em que foi entregue."
+  },
+  {
+   "t": "h2",
+   "x": "Equipamento obrigatório"
+  },
+  {
+   "t": "p",
+   "x": "O capacete é obrigatório para piloto e garupa, e os dois vêm incluídos em toda locação. O regulamento panamenho também exige que motociclistas, panamenhos ou estrangeiros, usem uma peça refletiva ou de alta visibilidade. Uma jaqueta com faixas refletivas resolve. Se não tiver, um colete refletivo quase não pesa e cabe no top case."
+  },
+  {
+   "t": "p",
+   "x": "No resto, traga seu próprio equipamento: luvas, jaqueta ventilada e botas. Faz calor, mas um tombo a 60 km/h de camiseta não perdoa."
+  },
+  {
+   "t": "h2",
+   "x": "Uma moto para o Panamá, e só para o Panamá"
+  },
+  {
+   "t": "p",
+   "x": "Nossas motos são emplacadas para rodar apenas no Panamá, então não dá para atravessar para a Costa Rica. Entre dois oceanos, os vulcões de Chiriquí e as estradinhas da península de Azuero, tem assunto para mais de uma viagem."
+  },
+  {
+   "t": "h2",
+   "x": "Reservar sem estresse"
+  },
+  {
+   "t": "p",
+   "x": "O cancelamento é gratuito até sete dias antes do início da locação. Entre sete dias e 48 horas antes, retemos 50% do valor. Com menos de 48 horas, não há reembolso. Quer ficar mais? Dá para prorrogar conforme a disponibilidade, com 24 horas de aviso."
+  },
+  {
+   "t": "h2",
+   "x": "O checklist antes de sair"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Uma habilitação de moto válida, categoria A.",
+    "A Permissão Internacional para Dirigir, recomendada mas não obrigatória.",
+    "Um passaporte com carimbo de entrada de menos de 90 dias.",
+    "Um seguro viagem que cubra moto.",
+    "O depósito caução de 1.000 dólares.",
+    "Uma jaqueta ou um colete refletivo."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "É isso. O resto é estrada, e ela é linda."
+  },
+  {
+   "t": "p",
+   "x": "Ficou alguma dúvida sobre o seu caso? Fale com a gente pelo overland-motorcycles.com."
+  }
+ ],
+ "faq": []
+}

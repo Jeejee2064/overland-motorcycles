@@ -1,0 +1,97 @@
+{
+ "id": 3,
+ "locale": "fr",
+ "slug": "location-moto-ou-tour-guide-panama",
+ "title": "Location seule ou tour accompagné : comment découvrir le Panama à moto ?",
+ "intro": "Certains arrivent avec un itinéraire griffonné sur un carnet et l’envie de se perdre. D’autres ont dix jours de congés et veulent en profiter sans passer leurs soirées à chercher un hôtel. Les deux font de très beaux voyages. Voici comment choisir la formule qui vous ressemble.",
+ "seo": {
+  "title": "Location de moto ou tour guidé au Panama : quelle formule choisir ?",
+  "description": "Louer une moto et partir seul, ou suivre un tour avec guide, hôtels et repas inclus : nos conseils et nos quatre itinéraires pour découvrir le Panama à moto.",
+  "keywords": "tour moto Panama, voyage moto Panama guidé, circuit moto Panama"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "La location seule : la liberté complète"
+  },
+  {
+   "t": "p",
+   "x": "Vous prenez la moto, vous tracez votre route, vous vous arrêtez où vous voulez. La location commence à deux jours, et la Himalayan 450 part équipée de deux valises latérales, d’un top‑case, d’un support téléphone pour le GPS et de deux casques. Il ne vous reste qu’à charger votre sac."
+  },
+  {
+   "t": "p",
+   "x": "Le départ se fait à Panama City ou à Playa Coronado. Notre bureau de la capitale se trouve dans le quartier de San Felipe, au cœur du Casco Viejo, ouvert en semaine de 10 h à 18 h, et le week‑end sur rendez‑vous."
+  },
+  {
+   "t": "p",
+   "x": "Cette formule convient bien si :"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Vous avez déjà voyagé à moto à l’étranger et vous aimez improviser.",
+    "Vous vous débrouillez un peu en espagnol, ou vous n’avez pas peur de parler avec les mains.",
+    "Vous voulez gérer votre budget hébergement vous‑même, de la posada à 15 minutes de la plage à l’hôtel de charme.",
+    "Vous avez envie de rester trois jours au même endroit parce que le coin vous plaît."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Côté budget, sept jours de location reviennent à 899 dollars, assurance et équipement compris. Il faut y ajouter l’essence, les nuits et les repas."
+  },
+  {
+   "t": "h2",
+   "x": "Le tour accompagné : on s’occupe de tout"
+  },
+  {
+   "t": "p",
+   "x": "Nos tours se font avec un guide privé. La moto, le guide, l’essence, les hôtels et les repas sont inclus. Vous n’avez rien à réserver, rien à chercher, et le soir, la chambre vous attend. Le guide connaît les routes, les bons endroits pour manger et les détours qui valent le coup."
+  },
+  {
+   "t": "p",
+   "x": "Cette formule convient bien si :"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "C’est votre premier voyage à moto en Amérique centrale.",
+    "Vous avez peu de jours et vous voulez rouler, pas planifier.",
+    "Vous voyagez en couple et vous voulez que le passager profite autant que le pilote.",
+    "Vous ne parlez pas espagnol et vous préférez avoir quelqu’un qui fait le lien."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Nos quatre tours"
+  },
+  {
+   "t": "p",
+   "x": "**Ruta Central & Pacífico, 5 jours et 4 nuits, à partir de 2 906 dollars.** Depuis Panama City, on monte vers El Valle de Antón, un village installé au fond du cratère d’un ancien volcan, puis on file vers Santa Catalina, village de surfeurs et porte d’entrée du parc national de Coiba. Ensuite, la côte sauvage de Cambutal, au sud de la péninsule d’Azuero, et Las Tablas, capitale du Carnaval. Un bon format pour goûter au pays en une semaine de vacances."
+  },
+  {
+   "t": "p",
+   "x": "**The Grand Panama Adventure, 7 jours et 6 nuits, à partir de 4 099 dollars.** On commence par Gamboa, en pleine forêt tropicale au bord du canal, avec une visite chez les Emberá, puis El Valle de Antón, Santa Catalina et les montagnes de Santa Fe, dans la province de Veraguas, avant de redescendre vers la plage de Coronado et la capitale. Jungle, culture, montagne et océan dans le même voyage."
+  },
+  {
+   "t": "p",
+   "x": "**The Panama Grand Loop, 10 jours et 9 nuits, à partir de 5 836 dollars.** La grande boucle vers l’ouest : El Valle, Santa Fe, puis Boca Chica et les îles du golfe de Chiriquí, Boquete et ses plantations de café au pied du volcán Barú, Santa Catalina et retour par Coronado. C’est le tour pour ceux qui veulent voir la diversité du pays sans se presser."
+  },
+  {
+   "t": "p",
+   "x": "**Panama Across the Wild, 12 jours et 11 nuits, à partir de 6 948 dollars.** Le plus complet. Il reprend El Valle, Santa Fe, Santa Catalina, Boca Chica et Boquete, puis traverse la cordillère jusqu’à Bocas del Toro, l’archipel des Caraïbes. Le Pacifique au départ, les Caraïbes à l’arrivée."
+  },
+  {
+   "t": "h2",
+   "x": "Et si vous hésitez encore ?"
+  },
+  {
+   "t": "p",
+   "x": "Posez‑vous une seule question : est‑ce que vous avez envie de préparer ce voyage, ou seulement de le vivre ? Si l’organisation fait partie du plaisir, la location seule est faite pour vous. Si vous voulez juste enfiler votre casque et rouler, prenez un tour."
+  },
+  {
+   "t": "p",
+   "x": "Dans les deux cas, vous roulerez sur la même moto, sur les mêmes routes, avec la même envie de vous montrer ce pays qu’on adore. Écrivez‑nous depuis overland-motorcycles.com, on vous aide à choisir."
+  }
+ ],
+ "faq": []
+}

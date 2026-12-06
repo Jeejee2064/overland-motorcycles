@@ -1,0 +1,119 @@
+{
+ "id": 5,
+ "locale": "fr",
+ "slug": "rouler-moto-panama-guide-pratique",
+ "title": "Rouler à moto au Panama : le guide pratique, de Panama City aux routes de campagne",
+ "intro": "Le Panama est un terrain de jeu formidable pour la moto : deux océans séparés par quelques heures de route, des volcans, de la jungle, des villages où le temps s’est arrêté. Mais chaque pays a ses habitudes au guidon. Voici ce qu’on dit à nos clients avant de leur tendre les clés.",
+ "seo": {
+  "title": "Rouler à moto au Panama : le guide pratique pour les voyageurs",
+  "description": "Circulation à Panama City, Interaméricaine, routes de campagne, pluie, nuit, essence : nos conseils de loueurs pour rouler à moto au Panama en toute sérénité.",
+  "keywords": "conduire au Panama, rouler à moto au Panama, routes du Panama moto, conseils road trip Panama"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "Les bases"
+  },
+  {
+   "t": "p",
+   "x": "On roule à droite, les panneaux et les compteurs sont en kilomètres, et la signalisation ressemble à ce que vous connaissez. Pour la navigation, Waze est roi ici : les Panaméens y signalent en temps réel les accidents, les travaux et les contrôles. Nos motos sont équipées d’un support Quad Lock : votre téléphone s’y clipse en une seconde et reste bien verrouillé, même sur la piste. C’est son seul rôle pendant que vous roulez : le téléphone à la main au volant est interdit."
+  },
+  {
+   "t": "p",
+   "x": "Pour les papiers à avoir sur vous et les contrôles de police, on a fait un article dédié : [Louer une moto au Panama : permis, papiers et assurance](/blog/louer-moto-panama-permis-assurance)."
+  },
+  {
+   "t": "h2",
+   "x": "Panama City : patience et bonne humeur"
+  },
+  {
+   "t": "p",
+   "x": "La capitale est la partie la plus exigeante du voyage. La circulation y est dense, surtout aux heures de pointe, le matin et en fin d’après‑midi. Notre conseil : partez tôt, avant 7 h, ou attendez le milieu de la matinée, et sortez de la ville d’une traite."
+  },
+  {
+   "t": "p",
+   "x": "Les deux autoroutes urbaines, le Corredor Norte et le Corredor Sur, sont à péage et demandent le badge Panapass. Nous les évitons : à moto, ce n’est pas ce qu’on recherche. Les avenues et les routes de sortie de ville vous emmènent partout, et c’est bien plus vivant."
+  },
+  {
+   "t": "p",
+   "x": "Pour partir vers l’ouest, deux ponts enjambent le canal : le pont des Amériques et le pont Centenario. Les deux mènent à l’Interaméricaine. Le premier passage au‑dessus du canal, avec les cargos en dessous, fait partie des souvenirs qu’on garde."
+  },
+  {
+   "t": "h2",
+   "x": "L’Interaméricaine : l’épine dorsale"
+  },
+  {
+   "t": "p",
+   "x": "C’est la grande route qui traverse le pays d’est en ouest, et vous l’emprunterez forcément pour rejoindre Coronado, Santiago, David ou Chiriquí. Elle est large, en bon état sur la plupart de son parcours, et bien fournie en stations‑service."
+  },
+  {
+   "t": "p",
+   "x": "Deux choses à savoir. D’abord, les camions sont nombreux : laissez de la marge et ne doublez qu’avec une vraie visibilité. Ensuite, la vitesse y est très contrôlée, c’est l’axe où la police dresse le plus de contraventions pour excès de vitesse. Suivez les panneaux, et levez le pied en traversant les villages, où la limite chute brutalement. Vous croiserez aussi des postes de contrôle, surtout aux limites de provinces. La plupart du temps, il suffit de ralentir."
+  },
+  {
+   "t": "h2",
+   "x": "Les routes de campagne : là où tout se passe"
+  },
+  {
+   "t": "p",
+   "x": "Les plus belles routes du pays sont les petites : la montée vers El Valle de Antón, les lacets vers Santa Fe, les routes de la péninsule d’Azuero. Elles sont souvent étroites, une voie dans chaque sens, et demandent de l’attention."
+  },
+  {
+   "t": "p",
+   "x": "Attendez‑vous à des nids‑de‑poule, surtout après la saison des pluies, et à des ralentisseurs pas toujours peints. Les chiens, les vaches et les poules traversent quand bon leur semble, et des piétons marchent au bord de la chaussée, faute de trottoir. Pour dépasser, un petit coup de klaxon pour prévenir est courant et bien perçu. Ici, c’est la ligne jaune continue qui interdit de doubler."
+  },
+  {
+   "t": "h2",
+   "x": "La pluie : partir tôt, s’arrêter au bon moment"
+  },
+  {
+   "t": "p",
+   "x": "Pendant la saison des pluies, de mai à novembre, les averses tombent surtout l’après‑midi. Elles sont violentes et courtes. La bonne stratégie, c’est de rouler le matin et d’avoir atteint l’étape vers 14 ou 15 h. Si l’averse vous surprend, mettez‑vous à l’abri sous l’auvent d’une fonda et commandez un café : en général, une demi‑heure plus tard, c’est passé. Les premières minutes sous la pluie sont les plus glissantes, quand l’eau décolle l’huile et la poussière de la chaussée."
+  },
+  {
+   "t": "h2",
+   "x": "La nuit : on évite"
+  },
+  {
+   "t": "p",
+   "x": "C’est notre seule vraie règle. Hors des villes, les routes sont peu éclairées, les nids‑de‑poule invisibles, et les animaux comme les piétons vêtus de sombre apparaissent au dernier moment. Il y a aussi parfois des travaux de nuit mal signalés sur la Panaméricaine. La nuit tombe vers 18 h 30 toute l’année : planifiez vos étapes pour arriver avec le jour."
+  },
+  {
+   "t": "h2",
+   "x": "L’essence"
+  },
+  {
+   "t": "p",
+   "x": "Les stations sont nombreuses sur les grands axes et dans les villes. Un pompiste fait le plein pour vous, et laisser quelques pièces est d’usage. La carte bancaire passe presque partout, mais gardez un peu de liquide pour les zones rurales. Le prix maximum est fixé par l’État et révisé toutes les deux semaines, et il est affiché au litre. Avec environ 450 km d’autonomie, la Himalayan vous laisse de la marge, mais faites le plein avant de vous enfoncer dans l’intérieur."
+  },
+  {
+   "t": "h2",
+   "x": "L’équipement et les règles"
+  },
+  {
+   "t": "p",
+   "x": "Le casque est obligatoire pour le pilote et le passager, et un vêtement réfléchissant ou haute visibilité aussi. Pour l’alcool, notre règle est simple : zéro au guidon. La bière fraîche, ce sera pour le soir, la moto garée."
+  },
+  {
+   "t": "h2",
+   "x": "En cas de pépin"
+  },
+  {
+   "t": "p",
+   "x": "Le numéro d’urgence est le 911, et la police répond au 104. Pour une panne, une crevaison ou une question sur la route, appelez‑nous : notre numéro figure dans votre contrat. Gardez‑le dans votre téléphone avant de partir. Et bien sûr, le WhatsApp d’Overland Motorcycles reste ouvert : nous sommes là pour vous aider et vous assister."
+  },
+  {
+   "t": "h2",
+   "x": "Le mot de la fin"
+  },
+  {
+   "t": "p",
+   "x": "Ça fait beaucoup de conseils, mais ne vous y trompez pas : rouler au Panama est un vrai bonheur. Les gens sont accueillants, les paysages changent toutes les heures, et on mange bien partout. Prenez votre temps, roulez de jour, et laissez‑vous surprendre."
+  },
+  {
+   "t": "p",
+   "x": "Prêt à partir ? Réservez votre moto sur overland-motorcycles.com."
+  }
+ ],
+ "faq": []
+}

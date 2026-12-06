@@ -1,0 +1,100 @@
+{
+ "id": 2,
+ "locale": "es",
+ "slug": "precio-alquiler-moto-panama",
+ "title": "¿Cuánto cuesta alquilar una moto en Panamá y cuándo reservar?",
+ "intro": "Antes de soñar con los volcanes de Chiriquí o las playas del Pacífico, hay que hablar de presupuesto. Aquí le contamos cómo se arma el precio de un viaje en moto por Panamá con nosotros, qué está incluido, qué debe calcular aparte y en qué fechas conviene reservar con tiempo.",
+ "seo": {
+  "title": "Precio de alquiler de moto en Panamá: tarifas, presupuesto y mejor época",
+  "description": "Qué incluye, gasto en gasolina, verano o invierno, fechas para reservar con tiempo: cómo se arma el precio de un viaje en moto por Panamá.",
+  "keywords": "precio alquiler de moto Panamá, mejor época para viajar a Panamá en moto, alquiler de motos Ciudad de Panamá"
+ },
+ "blocks": [
+  {
+   "t": "h2",
+   "x": "Tarifas que cambian con la temporada"
+  },
+  {
+   "t": "p",
+   "x": "El alquiler empieza en dos días, y nuestros precios incluyen el equipo, el seguro y los impuestos. Varían según la temporada y la duración: mientras más días rueda, más barato sale cada día. Tres semanas de alquiler salen bastante más baratas por día que un fin de semana."
+  },
+  {
+   "t": "p",
+   "x": "Lo más fácil para saber el precio exacto de sus fechas es preguntárnoslo. Indíquenos sus fechas y la opción que le interesa, y le respondemos con un precio cerrado, sin sorpresas: [**Pida su cotización en línea**](/Booking)."
+  },
+  {
+   "t": "h2",
+   "x": "Lo que incluye el precio"
+  },
+  {
+   "t": "p",
+   "x": "Nuestras motos salen equipadas para viajar, no para dar una vuelta a la manzana. Cada alquiler incluye la moto, un casco para el piloto y otro para el pasajero, dos maletas laterales y un top case, un soporte de teléfono para el GPS y el seguro de la moto. Llega con su bolso, reparte todo en las maletas y arranca."
+  },
+  {
+   "t": "p",
+   "x": "Al inicio se pide un depósito reembolsable de 1000 dólares. Se le devuelve al final, si la moto regresa en el mismo estado en que la recibió."
+  },
+  {
+   "t": "h2",
+   "x": "Lo que debe calcular aparte"
+  },
+  {
+   "t": "p",
+   "x": "**La gasolina.** En Panamá, el precio máximo del combustible lo fija el Estado y se revisa cada dos semanas. A finales de noviembre de 2026, el litro de 95 octanos costaba alrededor de 1,13 dólares en la ciudad de Panamá, un poco más en el interior. Llenar el tanque de 17 litros de la Himalayan 450 cuesta entonces unos 19 dólares. Y gasta poco: calcule unos 40 dólares de gasolina por cada 1000 kilómetros. En las estaciones el bombero le pone la gasolina, y es costumbre dejarle unas monedas."
+  },
+  {
+   "t": "p",
+   "x": "**Los corredores.** En la ciudad de Panamá, las autopistas urbanas tienen peaje. Pero se puede vivir perfectamente sin ellas: las avenidas normales permiten entrar y salir de la capital sin pagar un centavo. Basta con marcar «evitar peajes» en Waze o Google Maps."
+  },
+  {
+   "t": "p",
+   "x": "**Hospedaje y comidas.** Es el rubro que más varía, entre la posada de pueblo y el hotel frente al mar. Si prefiere no pensar en eso, nuestros tours guiados incluyen hospedaje y comidas."
+  },
+  {
+   "t": "h2",
+   "x": "¿Cuándo viajar?"
+  },
+  {
+   "t": "p",
+   "x": "En la vertiente del Pacífico, donde están la ciudad de Panamá, la península de Azuero y Chiriquí, el verano va de mediados de diciembre a mediados de abril. Cielo azul, carreteras secas y caminos de tierra transitables: es la mejor época para rodar, y por eso la más solicitada. En las tierras altas de Boquete y Cerro Punta hace más fresco y suele soplar viento de diciembre a marzo, así que una capa abrigada en el top case no sobra."
+  },
+  {
+   "t": "p",
+   "x": "De mayo a noviembre es el invierno, la temporada de lluvias. No se asuste con la palabra: no llueve todo el día. Los aguaceros caen sobre todo en la tarde, fuertes y cortos. Las mañanas suelen ser lindas, el paisaje está verdísimo y hay menos tráfico. Basta con salir temprano y parar a tomar un café cuando el cielo se pone oscuro."
+  },
+  {
+   "t": "h2",
+   "x": "Las fechas que hay que reservar con tiempo"
+  },
+  {
+   "t": "p",
+   "x": "Nuestra flota tiene más de diez Himalayan 450. Alcanza para atenderle bien, pero no para que todos consigan moto la víspera de un puente largo. Hay cuatro temporadas que se llenan muy rápido:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Las fiestas de fin de año, de Navidad a Año Nuevo.",
+    "Los Carnavales, a inicios de febrero. En 2027, el martes de Carnaval cae el 9 de febrero.",
+    "La Semana Santa. El Viernes Santo de 2027 cae el 26 de marzo.",
+    "Las Fiestas Patrias de noviembre, con los feriados del 3, 5, 10 y 28 de noviembre."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "En esas fechas los panameños también salen de vacaciones. Las carreteras hacia las playas y el interior se llenan, y los hoteles también. Si sus fechas coinciden, reserve con varias semanas de anticipación."
+  },
+  {
+   "t": "h2",
+   "x": "Reservar con tranquilidad"
+  },
+  {
+   "t": "p",
+   "x": "La cancelación es gratuita hasta siete días antes de la salida. Entre siete días y 48 horas antes se retiene el 50 % del monto, y a menos de 48 horas no hay reembolso. También puede extender el alquiler según disponibilidad, avisándonos con 24 horas de anticipación."
+  },
+  {
+   "t": "p",
+   "x": "¿Ya tiene sus fechas? Revise la disponibilidad y reserve en overland-motorcycles.com. Y si duda entre dos opciones, escríbanos y lo conversamos."
+  }
+ ],
+ "faq": []
+}
