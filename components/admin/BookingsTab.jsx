@@ -10,7 +10,6 @@ const BookingsTab = ({
   setSearchTerm,
   filterStatus,
   setFilterStatus,
-  onAddBooking,
   role
 }) => {
   const isCoronado = role === 'coronado';
@@ -132,13 +131,13 @@ const BookingsTab = ({
             </select>
           )}
 
-          <button
-            onClick={onAddBooking}
+          <Link
+            href="/admin/ok/bookings/new"
             className="px-6 py-2 bg-yellow-400 text-gray-900 font-semibold rounded-lg hover:bg-yellow-500 transition-colors flex items-center gap-2"
           >
             <Package size={20} />
             Add Booking
-          </button>
+          </Link>
 
           <button
             onClick={() => setShowLinkModal(true)}

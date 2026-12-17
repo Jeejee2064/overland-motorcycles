@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getAllBookings } from '@/lib/supabase/bookings';
 import { getAllMessages } from '@/lib/supabase/messages';
@@ -13,37 +13,12 @@ import MessagesTab from '@/components/admin/MessagesTab';
 import NewsletterTab from '@/components/admin/NewsletterTab';
 import CalendarTab from '@/components/admin/CalendarTab';
 import MotorcyclesTab from '@/components/admin/MotorcyclesTab';
-import AddBookingModal from '@/components/admin/AddBookingModal';
 import BookingLinkGeneratorTab from '@/components/admin/BookingLinkGeneratorTab';
 import RevenueTab from '@/components/admin/RevenueTab';
 import AnalyticsTab from '@/components/admin/AnalyticsTab';
-import { DEFAULT_PRICING, fetchPricingData, tiersForRental, computeRentalPrice } from '@/lib/pricing';
 
 const VALID_TABS = ['calendar', 'bookings', 'messages', 'overview', 'motorcycles', 'revenue', 'newsletter', 'analytics', 'link-generator'];
 const CORONADO_TABS = ['calendar', 'bookings'];
-
-const EMPTY_BOOKING = {
-  first_name:       '',
-  last_name:        '',
-  email:            '',
-  phone:            '',
-  country:          '',
-  start_date:       '',
-  end_date:         '',
-  bike_quantity:    1,
-  motorcycle_model: 'Himalayan',
-  pickup_location:  'Panama City',
-  total_price:      0,
-  down_payment:     0,
-  deposit:          1000,
-  special_requests: '',
-  important_note:   false,
-  hear_about_us:    'walk-in',
-  status:           'confirmed',
-  paid:             false,
-  auth_status:      null,
-  balance_status:   null,
-};
 
 const AdminDashboardClient = ({ role }) => {
   const router = useRouter();
@@ -64,16 +39,7 @@ const AdminDashboardClient = ({ role }) => {
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [searchTerm, setSearchTerm]           = useState('');
   const [filterStatus, setFilterStatus]       = useState('all');
-  const [showAddBooking, setShowAddBooking]   = useState(false);
 
-  const emptyBooking = useMemo(
-    () => (isCoronado ? { ...EMPTY_BOOKING, pickup_location: 'Playa Coronado' } : EMPTY_BOOKING),
-    [isCoronado]
-  );
-
-  const [newBooking, setNewBooking]           = useState(emptyBooking);
-  const [newBookingRiders, setNewBookingRiders] = useState([]);
-  const [isSubmitting, setIsSubmitting]       = useState(false);
   const [toast, setToast]                     = useState(null);
   const [confirmModal, setConfirmModal]       = useState(null);
 
@@ -173,74 +139,6 @@ const AdminDashboardClient = ({ role }) => {
     });
   };
 
-  const handleAddBooking = async (e) => {
-    e.preventDefault();
-    if (isSubmitting) return;
-    setIsSubmitting(true);
-    try {
-      const res = await fetch('/api/admin/bookings', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ newBooking, riders: newBookingRiders }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to add booking');
-
-      await loadData();
-      setShowAddBooking(false);
-      setNewBooking(emptyBooking);
-      setNewBookingRiders([]);
-      notify('Booking added successfully!');
-    } catch (error) {
-      console.error('Error adding booking:', error);
-      notify('Error adding booking: ' + error.message, 'error');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const calculateDays = () => {
-    if (!newBooking.start_date || !newBooking.end_date) return 0;
-    const start = new Date(newBooking.start_date);
-    const end   = new Date(newBooking.end_date);
-    return Math.round(Math.abs(end - start) / (1000 * 60 * 60 * 24)) + 1;
-  };
-
-  const [livePricing, setLivePricing] = useState({ pricing: DEFAULT_PRICING, periods: [] });
-  useEffect(() => { fetchPricingData().then(setLivePricing); }, []);
-
-  const calculatePrice = () => computeRentalPrice(
-    tiersForRental(livePricing.pricing, livePricing.periods, newBooking.motorcycle_model, newBooking.start_date),
-    calculateDays()
-  );
-
-  useEffect(() => {
-    if (newBooking.start_date && newBooking.end_date) {
-      const rentalPrice      = calculatePrice();
-      const numBikes         = newBooking.motorcycle_model === 'CFMoto700' ? 1 : newBooking.bike_quantity;
-      const totalRentalPrice = rentalPrice * numBikes;
-      const totalDeposit     = 1000 * numBikes;
-      const downPayment      = Math.round(totalRentalPrice * 100 / 2) / 100;
-      setNewBooking(prev => ({
-        ...prev,
-        total_price:   totalRentalPrice,
-        down_payment:  downPayment,
-        deposit:       totalDeposit,
-        bike_quantity: prev.motorcycle_model === 'CFMoto700' ? 1 : prev.bike_quantity,
-      }));
-    }
-  }, [newBooking.start_date, newBooking.end_date, newBooking.bike_quantity, newBooking.motorcycle_model, livePricing]);
-
-  useEffect(() => {
-    const qty = newBooking.motorcycle_model === 'CFMoto700' ? 1 : newBooking.bike_quantity;
-    const riderCount = Math.max(0, qty - 1);
-    setNewBookingRiders(prev =>
-      Array.from({ length: riderCount }, (_, i) =>
-        prev[i] || { first_name: '', last_name: '', email: '', phone: '' }
-      )
-    );
-  }, [newBooking.bike_quantity, newBooking.motorcycle_model]);
-
   const handleMessageClick = (msg) => {
     setSelectedMessage(msg);
     if (msg.status === 'unread') handleMarkMessageRead(msg.id);
@@ -270,7 +168,6 @@ const AdminDashboardClient = ({ role }) => {
             setSearchTerm={setSearchTerm}
             filterStatus={filterStatus}
             setFilterStatus={setFilterStatus}
-            onAddBooking={() => setShowAddBooking(true)}
             role={role}
           />
         )}
@@ -293,20 +190,6 @@ const AdminDashboardClient = ({ role }) => {
         {!isCoronado && activeTab === 'analytics'      && <AnalyticsTab />}
         {!isCoronado && activeTab === 'link-generator' && <BookingLinkGeneratorTab />}
       </main>
-
-      <AddBookingModal
-        show={showAddBooking}
-        onClose={() => { setShowAddBooking(false); setNewBooking(emptyBooking); setNewBookingRiders([]); }}
-        newBooking={newBooking}
-        setNewBooking={setNewBooking}
-        onSubmit={handleAddBooking}
-        calculateDays={calculateDays}
-        calculatePrice={calculatePrice}
-        riders={newBookingRiders}
-        setRiders={setNewBookingRiders}
-        isSubmitting={isSubmitting}
-        role={role}
-      />
 
       {/* Toast */}
       {toast && (
