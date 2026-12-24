@@ -19,8 +19,10 @@ export async function GET(request) {
   const bookingId = new URL(request.url).searchParams.get('bookingId');
   const { data, error } = await supabase
     .from('booking_payment_links').select('*').eq('booking_id', bookingId);
-  // Table not created yet -> behave as "nothing logged"
-  return NextResponse.json({ logs: error ? [] : (data || []) });
+  const { data: shares } = await supabase
+    .from('booking_payment_shares').select('*').eq('booking_id', bookingId);
+  // Tables not created yet -> behave as "nothing logged"
+  return NextResponse.json({ logs: error ? [] : (data || []), shares: shares || [] });
 }
 
 export async function POST(request) {
@@ -55,18 +57,73 @@ export async function POST(request) {
     const base = process.env.NEXT_PUBLIC_BASE_URL;
     const now  = new Date().toISOString();
 
+    // ── Split payments ──
+    // When a full / initial / balance payment goes to SEVERAL people, each one gets
+    // a link for their own share (amount split equally, stored server-side so the
+    // pay page can't be tampered with). One recipient with no split = whole amount.
+    const total = parseFloat(booking.total_price || 0);
+    const down  = parseFloat(booking.down_payment || 0);
+    const BASE  = { full: total, initial: down, balance: total - down };
+    const shareAmount = {}; // `${type}|${slot}` -> amount
+
+    for (const type of ['full', 'initial', 'balance']) {
+      const slots = [...new Set((links || []).filter(l => l.type === type).map(l => Number(l.recipient ?? 0)))];
+      if (slots.length === 0) continue;
+
+      const { data: rows, error: rowsErr } = await supabase
+        .from('booking_payment_shares').select('*').eq('booking_id', bookingId).eq('pay_type', type);
+      const existing = rowsErr ? [] : (rows || []);
+
+      if (slots.length > 1) {
+        if (rowsErr) {
+          return NextResponse.json({ error: 'Split payments need the booking_payment_shares table (run supabase/booking_payment_shares.sql)' }, { status: 400 });
+        }
+        const paidSum = existing.filter(r => r.status === 'paid').reduce((a, r) => a + parseFloat(r.amount), 0);
+        const paidSlots = new Set(existing.filter(r => r.status === 'paid').map(r => r.slot));
+        const targets = slots.filter(sl => !paidSlots.has(sl));
+        if (targets.length === 0) {
+          return NextResponse.json({ error: 'All selected people already paid their share' }, { status: 400 });
+        }
+        const remaining = Math.round((BASE[type] - paidSum) * 100);
+        const each = Math.floor(remaining / targets.length);
+        const newRows = targets.map((sl, i) => ({
+          booking_id: bookingId, pay_type: type, slot: sl, status: 'pending',
+          amount: ((i === targets.length - 1 ? remaining - each * (targets.length - 1) : each) / 100).toFixed(2),
+        }));
+        await supabase.from('booking_payment_shares').delete()
+          .eq('booking_id', bookingId).eq('pay_type', type).eq('status', 'pending');
+        const { error: insErr } = await supabase.from('booking_payment_shares').insert(newRows);
+        if (insErr) return NextResponse.json({ error: insErr.message }, { status: 500 });
+        newRows.forEach(r => { shareAmount[`${type}|${r.slot}`] = r.amount; });
+      } else {
+        const sl = slots[0];
+        const mine = existing.find(r => r.slot === sl);
+        if (mine) {
+          if (mine.status === 'paid') {
+            return NextResponse.json({ error: 'This person already paid their share' }, { status: 400 });
+          }
+          shareAmount[`${type}|${sl}`] = parseFloat(mine.amount).toFixed(2);
+        } else if (existing.length > 0) {
+          return NextResponse.json({ error: 'This payment is already split between other people — select them, or "Everyone", to resend' }, { status: 400 });
+        }
+      }
+    }
+
     const urlLinks = (links || []).map(l => {
+      const slot  = Number(l.recipient ?? 0);
+      const share = shareAmount[`${l.type}|${slot}`];
+      const rider = share ? `${l.type === 'balance' ? '?' : '&'}rider=${slot}` : '';
       let url;
       if (l.type === 'auth') {
         url = `${base}/en/pay/${bookingId}/auth?index=${l.index}`;
       } else if (l.type === 'full') {
-        url = `${base}/en/pay/${bookingId}/balance?mode=full`;
+        url = `${base}/en/pay/${bookingId}/balance?mode=full${rider}`;
       } else if (l.type === 'initial') {
-        url = `${base}/en/pay/${bookingId}/balance?mode=initial`;
+        url = `${base}/en/pay/${bookingId}/balance?mode=initial${rider}`;
       } else {
-        url = `${base}/en/pay/${bookingId}/balance`;
+        url = `${base}/en/pay/${bookingId}/balance${rider}`;
       }
-      return { type: l.type, index: l.index, recipient: l.recipient, url };
+      return { type: l.type, index: l.index, recipient: l.recipient, url, ...(share ? { amount: share, isShare: true } : {}) };
     });
 
     // ── Build status update based on which link types are in this email ──

@@ -9,7 +9,7 @@ const supabase = createClient(
 
 export async function POST(request) {
   try {
-    const { bookingId, mode = 'balance' } = await request.json();
+    const { bookingId, mode = 'balance', rider = null } = await request.json();
     // mode: 'balance' = remaining 50%, 'full' = total, 'initial' = down_payment only
 
     if (!bookingId) {
@@ -46,6 +46,19 @@ export async function POST(request) {
       paymentType = 'BALANCE';
     }
 
+    // Split payment: the amount comes from the stored share, never from the client.
+    let shareSlot = null;
+    if (rider !== null && rider !== undefined && rider !== '') {
+      shareSlot = Number(rider);
+      const { data: share } = await supabase
+        .from('booking_payment_shares').select('*')
+        .eq('booking_id', bookingId).eq('pay_type', mode).eq('slot', shareSlot).single();
+      if (!share) return NextResponse.json({ error: 'Share not found' }, { status: 404 });
+      if (share.status === 'paid') return NextResponse.json({ error: 'Already paid' }, { status: 400 });
+      amount = parseFloat(share.amount).toFixed(2);
+      desc   = `${desc} - share`;
+    }
+
     // Every payment-confirmation return trip must carry proof it's really this booking's
     // payment — reuse the token generated at booking creation, or mint one now for
     // bookings that never went through create-paguelofacil-payment (e.g. admin-created).
@@ -55,12 +68,13 @@ export async function POST(request) {
       await supabase.from('bookings').update({ paguelofacil_token: confirmToken }).eq('id', bookingId);
     }
 
-    const returnUrlPlain = `${process.env.NEXT_PUBLIC_BASE_URL}/en/pay/balance-success?bookingId=${bookingId}&mode=${mode}&token=${confirmToken}`;
+    const returnUrlPlain = `${process.env.NEXT_PUBLIC_BASE_URL}/en/pay/balance-success?bookingId=${bookingId}&mode=${mode}&token=${confirmToken}${shareSlot !== null ? `&rider=${shareSlot}` : ''}`;
     const returnUrlHex   = Buffer.from(returnUrlPlain).toString('hex');
 
     const customFields = [
       { id: 'bookingId',   nameOrLabel: 'Booking ID',   value: bookingId },
       { id: 'paymentType', nameOrLabel: 'Payment Type', value: paymentType },
+      ...(shareSlot !== null ? [{ id: 'rider', nameOrLabel: 'Rider', value: String(shareSlot) }] : []),
     ];
     const customFieldsHex = Buffer.from(JSON.stringify(customFields)).toString('hex');
 
@@ -95,7 +109,9 @@ export async function POST(request) {
     }
 
     // ← seul changement : update différent selon le mode
-    if (mode === 'initial') {
+    if (shareSlot !== null) {
+      // share link: booking-level status is only touched once every share is paid
+    } else if (mode === 'initial') {
       await supabase
         .from('bookings')
         .update({ payment_status: 'pending' })

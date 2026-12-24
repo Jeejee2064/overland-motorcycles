@@ -709,6 +709,10 @@
     "redirecting": "Redirigiendo...",
     "bookingNotFound": "Reserva no encontrada.",
     "balanceAlreadyPaid": "El saldo ya está pagado. ¡Gracias!",
-    "initialAlreadyReceived": "El pago inicial ya fue recibido. ¡Gracias!"
+    "initialAlreadyReceived": "El pago inicial ya fue recibido. ¡Gracias!",
+    "shareAlreadyPaid": "Tu parte ya fue pagada. ¡Gracias!",
+    "yourShare": "Tu parte",
+    "sharePaidTitle": "Tu parte fue recibida",
+    "sharePaidBody": "Recibimos tu parte de {amount}. Tu reserva quedará totalmente confirmada cuando los demás riders paguen la suya."
   }
 }

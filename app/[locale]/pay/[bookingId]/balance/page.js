@@ -61,7 +61,27 @@ export default async function BalancePage({ params, searchParams }) {
     initial: t('subtitleInitial'),
   };
 
-  const amountDue = mode === 'full' ? fullAmount : mode === 'initial' ? initialAmount : balanceAmount;
+  let amountDue = mode === 'full' ? fullAmount : mode === 'initial' ? initialAmount : balanceAmount;
+
+  // Split payment: this link is for one rider's share
+  const rider = sp?.rider !== undefined && sp?.rider !== '' ? Number(sp.rider) : null;
+  let isShare = false;
+  if (rider !== null) {
+    const { data: share } = await supabase
+      .from('booking_payment_shares').select('*')
+      .eq('booking_id', bookingId).eq('pay_type', mode).eq('slot', rider).single();
+    if (share) {
+      if (share.status === 'paid') {
+        return (
+          <div className="min-h-screen flex items-center justify-center">
+            <p className="text-green-600 text-xl font-semibold">✅ {t('shareAlreadyPaid')}</p>
+          </div>
+        );
+      }
+      amountDue = parseFloat(share.amount).toFixed(2);
+      isShare = true;
+    }
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
@@ -82,7 +102,7 @@ export default async function BalancePage({ params, searchParams }) {
             <div className="flex justify-between"><span>{t('alreadyPaid')}</span><span className="font-medium text-green-600">- ${initialAmount}</span></div>
           )}
           <div className="flex justify-between border-t pt-2 mt-2">
-            <span className="font-semibold">{t('amountDue')}</span>
+            <span className="font-semibold">{isShare ? t('yourShare') : t('amountDue')}</span>
             <span className="font-bold text-lg">${amountDue}</span>
           </div>
         </div>
@@ -90,6 +110,7 @@ export default async function BalancePage({ params, searchParams }) {
         <BalancePayButton
           bookingId={bookingId}
           mode={mode}
+          rider={isShare ? rider : null}
           labels={{
             balance: t('payBalance'),
             full: t('payFull'),

@@ -741,6 +741,10 @@
     "redirecting": "Redirecting...",
     "bookingNotFound": "Booking not found.",
     "balanceAlreadyPaid": "Balance already paid. Thank you!",
-    "initialAlreadyReceived": "Initial payment already received. Thank you!"
+    "initialAlreadyReceived": "Initial payment already received. Thank you!",
+    "shareAlreadyPaid": "Your share has already been paid. Thank you!",
+    "yourShare": "Your share",
+    "sharePaidTitle": "Your share received",
+    "sharePaidBody": "We received your share of {amount}. Your booking will be fully confirmed once the other riders have paid theirs."
   }
 }

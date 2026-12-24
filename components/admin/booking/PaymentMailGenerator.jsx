@@ -53,10 +53,17 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
   const [flash, setFlash] = React.useState({});   // id -> 'sent' | 'copied'
 
   const [logs, setLogs] = React.useState([]);
+  const [shares, setShares] = React.useState([]);   // split payments: one row per person
+  const sharesOf = (it) => shares.filter(sh => sh.pay_type === it.type).sort((a, b) => a.slot - b.slot);
+  const nameOfSlot = (slot) => (people.find(p => p.slot === slot) || {}).name || `Rider ${slot + 1}`;
   const loadLogs = React.useCallback(async () => {
     try {
       const r = await fetch(`/api/pay/send-payment-mail?bookingId=${booking.id}`);
-      if (r.ok) setLogs((await r.json()).logs || []);
+      if (r.ok) {
+        const d = await r.json();
+        setLogs(d.logs || []);
+        setShares(d.shares || []);
+      }
     } catch {}
   }, [booking.id]);
   React.useEffect(() => { loadLogs(); }, [loadLogs]);
@@ -193,6 +200,28 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
                 </div>
               </div>
 
+              {!it.done && sharesOf(it).length > 0 && (
+                <ul className="mt-2 border border-gray-200 divide-y divide-gray-100 text-xs">
+                  {sharesOf(it).map(sh => (
+                    <li key={sh.slot} className="flex items-center justify-between px-2 py-1">
+                      <span className="text-gray-800">{nameOfSlot(sh.slot)}</span>
+                      <span className="flex items-center gap-2">
+                        <span className="font-semibold text-gray-900">${parseFloat(sh.amount).toFixed(2)}</span>
+                        {sh.status === 'paid'
+                          ? <span className="text-green-700 font-semibold">✓ Paid</span>
+                          : <span className="text-amber-700">Waiting</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {!it.done && targets.length > 1 && it.type !== 'auth' && (
+                <p className="mt-2 text-[11px] text-gray-600">
+                  Split equally: about ${(parseFloat(String(it.amount).replace(/[$,]/g, '')) / targets.length).toFixed(2)} each for {targets.length} people.
+                </p>
+              )}
+
               {!it.done && logOf(it) && (
                 <p className="mt-2 text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-100 px-2 py-1">
                   {logOf(it).via === 'email' ? '✉ Sent to ' : '🔗 Link copied for '}
@@ -254,8 +283,8 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
                     <button
                       type="button"
                       onClick={() => act(it, 'copy')}
-                      disabled={!!b}
-                      title="Copy the link without sending an email"
+                      disabled={!!b || targets.length !== 1}
+                      title={targets.length !== 1 ? 'Select exactly one person to copy their link' : 'Copy the link without sending an email'}
                       className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 border border-gray-300 hover:border-yellow-500 text-gray-800 text-xs font-semibold transition disabled:opacity-50"
                     >
                       {b === 'copy' ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

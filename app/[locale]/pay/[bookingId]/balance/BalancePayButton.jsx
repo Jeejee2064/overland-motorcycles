@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 
-export default function BalancePayButton({ bookingId, mode = 'balance', labels }) {
+export default function BalancePayButton({ bookingId, mode = 'balance', rider = null, labels }) {
   const [loading, setLoading] = useState(false);
   const [error, setError]     = useState(null);
 
@@ -12,7 +12,7 @@ export default function BalancePayButton({ bookingId, mode = 'balance', labels }
       const res = await fetch('/api/pay/balance', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ bookingId, mode }), // ← mode passé ici
+        body: JSON.stringify({ bookingId, mode, rider }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);

@@ -15,7 +15,7 @@ const MODEL_LABELS = {
 
 export async function POST(request) {
   try {
-    const { bookingId, type, codOper, totalPaid, token } = await request.json();
+    let { bookingId, type, codOper, totalPaid, token, rider } = await request.json();
 
     if (!bookingId || !type || !codOper) {
       return NextResponse.json({ error: 'Missing params' }, { status: 400 });
@@ -40,6 +40,61 @@ export async function POST(request) {
     }
 
     const modelLabel = MODEL_LABELS[booking.motorcycle_model] || booking.motorcycle_model;
+
+    /* ── SPLIT PAYMENT: one rider paid their share ── */
+    if (rider !== null && rider !== undefined && rider !== '' && ['full', 'initial', 'balance'].includes(type)) {
+      const slot = Number(rider);
+      const { data: share } = await supabase
+        .from('booking_payment_shares').select('*')
+        .eq('booking_id', bookingId).eq('pay_type', type).eq('slot', slot).single();
+      if (!share) return NextResponse.json({ error: 'Share not found' }, { status: 404 });
+
+      const justPaid = share.status !== 'paid';
+      if (justPaid) {
+        await supabase.from('booking_payment_shares')
+          .update({ status: 'paid', transaction_id: codOper, paid_at: new Date().toISOString() })
+          .eq('booking_id', bookingId).eq('pay_type', type).eq('slot', slot);
+      }
+
+      const { data: rows } = await supabase
+        .from('booking_payment_shares').select('*').eq('booking_id', bookingId).eq('pay_type', type);
+      const total = parseFloat(booking.total_price || 0);
+      const down  = parseFloat(booking.down_payment || 0);
+      const base  = { full: total, initial: down, balance: total - down }[type];
+      const paidSum  = (rows || []).filter(r => r.status === 'paid').reduce((a, r) => a + parseFloat(r.amount), 0);
+      const complete = paidSum >= base - 0.01;
+
+      if (justPaid) {
+        // Tell the payer, and the shop
+        let payer = { name: booking.first_name, email: booking.email };
+        if (slot > 0) {
+          const { data: r } = await supabase.from('booking_riders')
+            .select('first_name, email').eq('booking_id', bookingId).eq('rider_index', slot + 1).single();
+          if (r) payer = { name: r.first_name, email: r.email || booking.email };
+        }
+        try {
+          await resend.emails.send({
+            from:    process.env.RESEND_FROM_EMAIL,
+            to:      [payer.email],
+            subject: `✅ Payment Received — ${modelLabel}`,
+            html:    `<p>Hi ${payer.name}, we received your share of $${parseFloat(share.amount).toFixed(2)} for the <strong>${modelLabel}</strong> booking.${complete ? ' This payment is now complete. Thank you!' : ' It will be fully confirmed once the other riders have paid theirs.'}</p>`,
+          });
+        } catch (e) { console.error('Share client email error', e); }
+        try {
+          await resend.emails.send({
+            from:    process.env.RESEND_FROM_EMAIL,
+            to:      ['overlandmotorcycles@gmail.com'],
+            subject: `💳 SHARE PAID (${type}) — ${booking.first_name} ${booking.last_name}`,
+            html:    `<p>${payer.name} paid their share: $${parseFloat(share.amount).toFixed(2)} (${(rows || []).filter(r => r.status === 'paid').length}/${(rows || []).length} shares).<br/>Booking: ${bookingId}<br/>Transaction: ${codOper}</p>`,
+          });
+        } catch (e) { console.error('Share internal email error', e); }
+      }
+
+      if (!complete) return NextResponse.json({ success: true, partial: true });
+
+      // Every share is paid → run the normal booking-level completion below.
+      totalPaid = base;
+    }
 
     
 if (type === 'initial') {

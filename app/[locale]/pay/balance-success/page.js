@@ -15,6 +15,8 @@ function BalanceSuccessContent() {
   const totalPaid = searchParams.get('TotalPagado');
   const mode      = searchParams.get('mode') || 'balance'; // 'balance' or 'full'
   const token     = searchParams.get('token');
+  const rider     = searchParams.get('rider');
+  const [partial, setPartial] = useState(false);
   const [status, setStatus] = useState('loading');
 
   useEffect(() => {
@@ -32,10 +34,11 @@ function BalanceSuccessContent() {
               codOper,
               totalPaid,
               token,
+              rider,
             }),
           });
           const data = await res.json();
-          if (data.success) { setStatus('success'); return; }
+          if (data.success) { setPartial(!!data.partial); setStatus('success'); return; }
         }
         setStatus('timeout');
       } catch (e) {
@@ -44,7 +47,7 @@ function BalanceSuccessContent() {
     };
 
     confirm();
-  }, [bookingId, estado, codOper, totalPaid, mode, token]);
+  }, [bookingId, estado, codOper, totalPaid, mode, token, rider]);
 
   const isFull = mode === 'full';
 
@@ -60,10 +63,11 @@ function BalanceSuccessContent() {
     <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full text-center">
       <div className="text-5xl mb-4">✅</div>
       <h1 className="text-2xl font-bold text-gray-800 mb-2">
-        {isFull ? t('fullPaidTitle') : t('paymentConfirmedTitle')}
+        {partial ? t('sharePaidTitle') : isFull ? t('fullPaidTitle') : t('paymentConfirmedTitle')}
       </h1>
       <p className="text-gray-500 text-sm mb-6">
-        {isFull
+        {partial ? t('sharePaidBody', { amount: (parseFloat(totalPaid) || 0).toFixed(2) })
+          : isFull
           ? t('fullPaidBody', { amount: (parseFloat(totalPaid) || 0).toFixed(2) })
           : t('balancePaidBody')}
       </p>
