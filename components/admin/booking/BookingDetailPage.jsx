@@ -792,7 +792,7 @@ export default function BookingDetailPage({ bookingId, role }) {
                 {!isEditing && (
                   <>
                     <PaymentMailGenerator
-                      key={[booking.payment_status, booking.webhook_received, booking.auth_count, booking.balance_status, booking.bike_quantity].join('|')}
+                      key={[booking.payment_status === 'paid', !!booking.webhook_received, booking.auth_count, booking.balance_status === 'captured', booking.bike_quantity].join('|')}
                       booking={booking}
                       onSent={refresh}
                       notify={notify}

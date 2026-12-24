@@ -11,6 +11,18 @@ const supabase = createClient(
 );
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Log of links already sent/copied for a booking
+export async function GET(request) {
+  const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+  const { valid } = await verifyAdminSessionToken(token);
+  if (!valid) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const bookingId = new URL(request.url).searchParams.get('bookingId');
+  const { data, error } = await supabase
+    .from('booking_payment_links').select('*').eq('booking_id', bookingId);
+  // Table not created yet -> behave as "nothing logged"
+  return NextResponse.json({ logs: error ? [] : (data || []) });
+}
+
 export async function POST(request) {
   try {
     const { bookingId, links, sendEmail = true } = await request.json();
@@ -54,7 +66,7 @@ export async function POST(request) {
       } else {
         url = `${base}/en/pay/${bookingId}/balance`;
       }
-      return { type: l.type, index: l.index, url };
+      return { type: l.type, index: l.index, recipient: l.recipient, url };
     });
 
     // ── Build status update based on which link types are in this email ──
@@ -92,13 +104,61 @@ export async function POST(request) {
     // is false (admin just wants to copy the link), skip straight to
     // persisting the same status update the email flow would have made.
     if (sendEmail) {
-      await resend.emails.send({
-        from:    process.env.RESEND_FROM_EMAIL,
-        to:      [booking.email],
-        subject: '🏍️ Action Required — Complete Your Booking',
-        html:    generatePaymentLinkEmailHTML(booking, urlLinks),
-      });
+      // Riders (index 0 = main booker, i = booking_riders.rider_index i+1)
+      const { data: riderRows } = await supabase
+        .from('booking_riders')
+        .select('rider_index, first_name, last_name, email')
+        .eq('booking_id', bookingId);
+      const riderByIdx = {};
+      for (const r of (riderRows || [])) riderByIdx[r.rider_index - 1] = r;
+
+      // Group links per recipient: auth links go to the chosen rider
+      // (recipient = rider slot), everything else to the main booker.
+      const groups = new Map();
+      for (const l of urlLinks) {
+        const slot = Number(l.recipient ?? 0);
+        const rider = slot > 0 ? riderByIdx[slot] : null;
+        if (slot > 0 && !rider?.email) {
+          return NextResponse.json({ error: `Rider ${slot + 1} has no email` }, { status: 400 });
+        }
+        const key = rider ? rider.email : booking.email;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            to: key,
+            person: rider ? { ...booking, first_name: rider.first_name, last_name: rider.last_name, email: rider.email } : booking,
+            links: [],
+          });
+        }
+        groups.get(key).links.push(l);
+      }
+
+      for (const g of groups.values()) {
+        await resend.emails.send({
+          from:    process.env.RESEND_FROM_EMAIL,
+          to:      [g.to],
+          subject: '🏍️ Action Required — Complete Your Booking',
+          html:    generatePaymentLinkEmailHTML(g.person, g.links),
+        });
+      }
     }
+
+    // Remember who got which link (ignored if the log table doesn't exist yet)
+    try {
+      const { data: rr } = await supabase
+        .from('booking_riders').select('rider_index, first_name, last_name, email').eq('booking_id', bookingId);
+      const byIdx = {};
+      for (const r of (rr || [])) byIdx[r.rider_index - 1] = r;
+      await supabase.from('booking_payment_links').upsert(urlLinks.map(l => {
+        const slot = Number(l.recipient ?? 0);
+        const r = slot > 0 ? byIdx[slot] : null;
+        return {
+          booking_id: bookingId, link_type: l.type, link_index: l.index || 0,
+          recipient_name: r ? `${r.first_name || ''} ${r.last_name || ''}`.trim() : `${booking.first_name || ''} ${booking.last_name || ''}`.trim(),
+          recipient_email: r ? r.email : booking.email,
+          via: sendEmail ? 'email' : 'copy', sent_at: now,
+        };
+      }), { onConflict: 'booking_id,link_type,link_index' });
+    } catch (e) { console.error('[payment-link-log]', e); }
 
     await supabase
       .from('bookings')

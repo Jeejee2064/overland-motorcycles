@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Check, Shield, Calendar, DollarSign, FileText } from 'lucide-react';
 
-import { DEFAULT_PRICING, fetchPricing } from '@/lib/pricing';
+import { DEFAULT_PRICING, fetchPricingData, tiersForRental } from '@/lib/pricing';
 import Navigation from '../../../components/Navigation';
 import Footer from '../../../components/Footer';
 import ButtonPrimary from '../../../components/ButtonPrimary';
@@ -38,7 +38,8 @@ const PricingPage = () => {
   const t = useTranslations('PricingPage');
   const [activeModel, setActiveModel] = useState('himalayan');
   const [pricingTables, setPricingTables] = useState(DEFAULT_PRICING);
-  useEffect(() => { fetchPricing().then(setPricingTables); }, []);
+  const [periods, setPeriods] = useState([]);
+  useEffect(() => { fetchPricingData().then(d => { setPricingTables(d.pricing); setPeriods(d.periods); }); }, []);
 
   const currentModel = MODELS.find(m => m.id === activeModel);
 
@@ -142,7 +143,7 @@ const PricingPage = () => {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-200">
-                      {(pricingTables[currentModel.pricingKey] ?? []).filter(p => p.days >= 2).map((item, index) => (
+                      {tiersForRental(pricingTables, periods, currentModel.pricingKey, new Date().toISOString().slice(0, 10)).filter(p => p.days >= 2).map((item, index) => (
                         <motion.tr
                           key={item.days}
                           initial={{ opacity: 0, x: -10 }}
