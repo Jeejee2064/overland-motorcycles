@@ -5,7 +5,7 @@ import { Copy, Check, Send, CheckCircle2, Loader2 } from 'lucide-react';
 const money = (n) => `$${parseFloat(n || 0).toFixed(2)}`;
 
 // One card per payment. Each card is independent: pick who it goes to,
-// then "Send by email" or "Copy link". No multi-select, no hidden rules.
+// (one or several people), then "Send by email" or "Copy link".
 export default function PaymentMailGenerator({ booking, onSent, notify, role }) {
   const isCoronado = role === 'coronado';
   const bikeCount  = booking.bike_quantity || 1;
@@ -48,7 +48,7 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
   }
 
   const [recipients, setRecipients] = React.useState(() =>
-    Object.fromEntries(items.map(it => [it.id, it.defaultSlot])));
+    Object.fromEntries(items.map(it => [it.id, [it.defaultSlot]])));  // id -> array of slots
   const [busy, setBusy]   = React.useState({});   // id -> 'send' | 'copy'
   const [flash, setFlash] = React.useState({});   // id -> 'sent' | 'copied'
 
@@ -76,18 +76,29 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
     return next;
   });
 
-  const personOf = (it) => people.find(p => p.slot === recipients[it.id]) || people[0];
+  const peopleOf = (it) => people.filter(p => (recipients[it.id] || []).includes(p.slot));
+  const toggleRecipient = (id, slot) => setRecipients(r => {
+    const cur = r[id] || [];
+    return { ...r, [id]: cur.includes(slot) ? cur.filter(x => x !== slot) : [...cur, slot] };
+  });
+  const everyone = people.filter(p => p.email).map(p => p.slot);
+  const setAll = (id) => setRecipients(r => ({ ...r, [id]: everyone }));
+  const setOnlyBooker = (id) => setRecipients(r => ({ ...r, [id]: [0] }));
+  const toLinks = (it) => (recipients[it.id] || []).map(slot => ({ type: it.type, index: it.index, recipient: slot }));
+
   const selectedItems = items.filter(it => selected.includes(it.id) && !it.done);
   const byPerson = new Map();
   for (const it of selectedItems) {
-    const p = personOf(it);
-    if (!byPerson.has(p.slot)) byPerson.set(p.slot, { person: p, items: [] });
-    byPerson.get(p.slot).items.push(it);
+    for (const p of peopleOf(it)) {
+      if (!byPerson.has(p.slot)) byPerson.set(p.slot, { person: p, items: [] });
+      byPerson.get(p.slot).items.push(it);
+    }
   }
   const missingEmail = [...byPerson.values()].some(g => !g.person.email);
+  const noRecipient  = selectedItems.some(it => (recipients[it.id] || []).length === 0);
 
   const sendSelected = async () => {
-    if (!selectedItems.length || missingEmail) return;
+    if (!selectedItems.length || missingEmail || noRecipient) return;
     const already = selectedItems.filter(it => logOf(it) && logOf(it).via === 'email');
     if (already.length && !window.confirm(`Already emailed: ${already.map(i => i.title).join(', ')}.\nSend again?`)) return;
     setBulkBusy(true);
@@ -97,7 +108,7 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           bookingId: booking.id,
-          links: selectedItems.map(it => ({ type: it.type, index: it.index, recipient: recipients[it.id] })),
+          links: selectedItems.flatMap(toLinks),
         }),
       });
       const data = await res.json();
@@ -113,11 +124,11 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
     }
   };
 
-  const call = async (link, sendEmail) => {
+  const call = async (links, sendEmail) => {
     const res = await fetch('/api/pay/send-payment-mail', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bookingId: booking.id, links: [link], ...(sendEmail ? {} : { sendEmail: false }) }),
+      body: JSON.stringify({ bookingId: booking.id, links, ...(sendEmail ? {} : { sendEmail: false }) }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
@@ -125,15 +136,16 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
   };
 
   const act = async (it, mode) => {
-    const person = people.find(p => p.slot === recipients[it.id]) || people[0];
-    if (mode === 'send' && !person.email) { notify(`${person.name} has no email`, 'error'); return; }
+    const targets = peopleOf(it);
+    if (targets.length === 0) { notify('Pick at least one person', 'error'); return; }
+    const noMail = targets.find(p => !p.email);
+    if (mode === 'send' && noMail) { notify(`${noMail.name} has no email`, 'error'); return; }
     setBusy(b => ({ ...b, [it.id]: mode }));
     try {
-      const link = { type: it.type, index: it.index, recipient: recipients[it.id] };
-      const data = await call(link, mode === 'send');
+      const data = await call(mode === 'send' ? toLinks(it) : [toLinks(it)[0]], mode === 'send');
       loadLogs();
       if (mode === 'copy') await navigator.clipboard.writeText(data.links[0].url);
-      notify(mode === 'send' ? `Email sent to ${person.name} (${person.email})` : 'Link copied');
+      notify(mode === 'send' ? `Email sent to ${targets.map(p => p.name).join(', ')}` : 'Link copied');
       setFlash(f => ({ ...f, [it.id]: mode === 'send' ? 'sent' : 'copied' }));
       setTimeout(() => setFlash(f => ({ ...f, [it.id]: null })), 3000);
       if (onSent) await onSent();
@@ -151,7 +163,7 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
 
       <div className="space-y-2">
         {items.map(it => {
-          const person = people.find(p => p.slot === recipients[it.id]) || people[0];
+          const targets = peopleOf(it);
           const b = busy[it.id];
           return (
             <div key={it.id} className={'bg-white border p-3 ' + (it.done ? 'border-green-200' : 'border-gray-200')}>
@@ -190,32 +202,54 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
 
               {!it.done && (
                 <div className="mt-3 space-y-2">
-                  <div>
-                    <label htmlFor={`rcpt-${it.id}`} className="block text-[11px] font-semibold text-gray-600 mb-1">Send to</label>
-                    <select
-                      id={`rcpt-${it.id}`}
-                      value={recipients[it.id]}
-                      onChange={e => setRecipients(r => ({ ...r, [it.id]: Number(e.target.value) }))}
-                      className="w-full text-sm border border-gray-300 bg-white px-2 py-2 min-h-[40px]"
-                    >
-                      {people.map(p => (
-                        <option key={p.slot} value={p.slot} disabled={!p.email}>
-                          {p.name} ({p.main ? 'booker' : `rider ${p.slot + 1}`}){p.email ? '' : ' — no email'}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <fieldset>
+                    <legend className="flex items-center justify-between w-full text-[11px] font-semibold text-gray-600 mb-1">
+                      <span>Send to</span>
+                      {people.length > 1 && (
+                        <span className="flex gap-3 font-medium">
+                          <button type="button" onClick={() => setAll(it.id)} className="text-blue-700 hover:underline">Everyone</button>
+                          <button type="button" onClick={() => setOnlyBooker(it.id)} className="text-gray-500 hover:underline">Booker only</button>
+                        </span>
+                      )}
+                    </legend>
+                    <div className="flex flex-wrap gap-1.5">
+                      {people.map(p => {
+                        const on = (recipients[it.id] || []).includes(p.slot);
+                        return (
+                          <label
+                            key={p.slot}
+                            title={p.email || 'No email on file'}
+                            className={'inline-flex items-center gap-1.5 min-h-[36px] px-2.5 border text-xs select-none transition ' +
+                              (!p.email ? 'opacity-40 cursor-not-allowed border-gray-200 text-gray-500'
+                                : on ? 'cursor-pointer bg-yellow-100 border-yellow-500 text-gray-900 font-semibold'
+                                : 'cursor-pointer border-gray-300 text-gray-700 hover:border-yellow-500')}
+                          >
+                            <input
+                              type="checkbox"
+                              className="sr-only"
+                              checked={on}
+                              disabled={!p.email}
+                              onChange={() => toggleRecipient(it.id, p.slot)}
+                            />
+                            {on ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <span className="w-3.5" />}
+                            <span>{p.name}</span>
+                            <span className="text-[10px] text-gray-500">{p.main ? 'booker' : `rider ${p.slot + 1}`}{p.email ? '' : ' · no email'}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => act(it, 'send')}
-                      disabled={!!b || !person.email}
+                      disabled={!!b || targets.length === 0}
                       className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[40px] bg-accent hover:bg-yellow-500 text-black font-bold text-xs uppercase tracking-wide transition disabled:opacity-50"
                     >
                       {b === 'send' ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                         : flash[it.id] === 'sent' ? <Check className="w-4 h-4" aria-hidden="true" />
                         : <Send className="w-4 h-4" aria-hidden="true" />}
-                      {b === 'send' ? 'Sending…' : flash[it.id] === 'sent' ? 'Sent' : 'Send by email'}
+                      {b === 'send' ? 'Sending…' : flash[it.id] === 'sent' ? 'Sent' : targets.length > 1 ? `Send by email to ${targets.length}` : 'Send by email'}
                     </button>
                     <button
                       type="button"
@@ -252,7 +286,7 @@ export default function PaymentMailGenerator({ booking, onSent, notify, role }) 
           <button
             type="button"
             onClick={sendSelected}
-            disabled={bulkBusy || missingEmail}
+            disabled={bulkBusy || missingEmail || noRecipient}
             className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] bg-accent hover:bg-yellow-500 text-black font-bold text-xs uppercase tracking-wide transition disabled:opacity-50"
           >
             {bulkBusy ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Send className="w-4 h-4" aria-hidden="true" />}

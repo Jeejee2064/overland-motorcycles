@@ -148,16 +148,24 @@ export async function POST(request) {
         .from('booking_riders').select('rider_index, first_name, last_name, email').eq('booking_id', bookingId);
       const byIdx = {};
       for (const r of (rr || [])) byIdx[r.rider_index - 1] = r;
-      await supabase.from('booking_payment_links').upsert(urlLinks.map(l => {
+      // One row per (type, index): several recipients are joined in that row.
+      const rows = new Map();
+      for (const l of urlLinks) {
         const slot = Number(l.recipient ?? 0);
         const r = slot > 0 ? byIdx[slot] : null;
-        return {
-          booking_id: bookingId, link_type: l.type, link_index: l.index || 0,
-          recipient_name: r ? `${r.first_name || ''} ${r.last_name || ''}`.trim() : `${booking.first_name || ''} ${booking.last_name || ''}`.trim(),
-          recipient_email: r ? r.email : booking.email,
-          via: sendEmail ? 'email' : 'copy', sent_at: now,
-        };
-      }), { onConflict: 'booking_id,link_type,link_index' });
+        const name  = r ? `${r.first_name || ''} ${r.last_name || ''}`.trim() : `${booking.first_name || ''} ${booking.last_name || ''}`.trim();
+        const email = r ? r.email : booking.email;
+        const key = `${l.type}|${l.index || 0}`;
+        if (!rows.has(key)) {
+          rows.set(key, { booking_id: bookingId, link_type: l.type, link_index: l.index || 0,
+            recipient_name: name, recipient_email: email, via: sendEmail ? 'email' : 'copy', sent_at: now });
+        } else {
+          const row = rows.get(key);
+          row.recipient_name  += `, ${name}`;
+          row.recipient_email += `, ${email}`;
+        }
+      }
+      await supabase.from('booking_payment_links').upsert([...rows.values()], { onConflict: 'booking_id,link_type,link_index' });
     } catch (e) { console.error('[payment-link-log]', e); }
 
     await supabase
