@@ -2,6 +2,7 @@
 // Sends the admin an email with the full content of a new contact-form message.
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { overLimit } from '@/lib/rate-limit';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -14,6 +15,10 @@ const esc = (s = '') =>
 
 export async function POST(request) {
   try {
+    if (await overLimit('contact', request, { max: 10, windowMs: 60 * 60 * 1000 })) {
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+    }
+
     const { name, email, phone, message } = await request.json();
 
     if (!name || !email || !message) {

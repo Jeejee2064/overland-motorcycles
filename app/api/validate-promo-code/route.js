@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { promoAmount } from '@/lib/pricing';
 import { findActivePromo } from '@/lib/booking-quote';
+import { overLimit } from '@/lib/rate-limit';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -11,6 +12,10 @@ const supabase = createClient(
 
 export async function POST(req) {
   try {
+    if (await overLimit('promo', req, { max: 30, windowMs: 60 * 60 * 1000 })) {
+      return NextResponse.json({ valid: false, error: 'Too many attempts. Please try again later.' });
+    }
+
     const { code, totalBeforeDiscount } = await req.json();
 
     if (!code) {

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { overLimit } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -14,6 +15,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // newsletter_subscribers, so the insert goes through the service role here.
 export async function POST(request) {
   try {
+    if (await overLimit('newsletter', request, { max: 10, windowMs: 60 * 60 * 1000 })) {
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+    }
+
     const { email, locale, source } = await request.json();
     const clean = String(email || '').trim().toLowerCase();
 

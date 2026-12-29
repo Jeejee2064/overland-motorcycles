@@ -120,6 +120,26 @@ export async function POST(request) {
       return NextResponse.json({ status: 'payment_failed', message: messageSys });
     }
 
+    // PaguéloFácil: a hold or reversal is not a payment, and the amount must cover
+    // the down payment. The booking stays pending and the shop is told.
+    const paidAmount = Number(totalPay);
+    const notACapture = ['AUTH', '3DS', 'REVERSE', 'REVERSE_CAPTURE'].includes(data.operationType);
+    const underpaid = Number.isFinite(paidAmount) && paidAmount < Number(booking.down_payment) - 0.01;
+    if (notACapture || underpaid) {
+      console.error('❌ Webhook rejected (amount or operation type):', bookingId, totalPay, data.operationType);
+      try {
+        await resend.emails.send({
+          from:    process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
+          to:      ['overlandmotorcycles@gmail.com'],
+          subject: `⚠️ Payment to check — booking ${bookingId}`,
+          html:    `<p>A payment notification did not match the booking, so it was NOT confirmed.<br/>Expected: $${Number(booking.down_payment).toFixed(2)}<br/>Received: $${Number.isFinite(paidAmount) ? paidAmount.toFixed(2) : '?'}<br/>Check it in the PaguéloFácil panel.</p>`,
+        });
+      } catch (e) {
+        console.error('❌ Mismatch email failed', e);
+      }
+      return NextResponse.json({ status: 'amount_mismatch' });
+    }
+
     /* -------------------------------------------------
        5️⃣ Confirm booking
     --------------------------------------------------*/
