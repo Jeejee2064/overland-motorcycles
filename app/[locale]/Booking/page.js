@@ -15,7 +15,7 @@ import Footer from '../../../components/Footer';
 import BookingCalendar from '../../../components/BookingCalendar';
 import CFMotoCalendar from '../../../components/CFMotoCalendar';
 import { checkBikesAvailableByModel } from '@/lib/supabase/bookings';
-import { DEFAULT_PRICING, fetchPricingData, tiersForRental, computeRentalPrice } from '@/lib/pricing';
+import { DEFAULT_PRICING, fetchPricingData, tiersForRental, computeRentalPrice, computeQuote, promoAmount } from '@/lib/pricing';
 import { trackEvent, getSessionId, getVisitorId } from '@/lib/analytics/track';
 import PhoneInput from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
@@ -433,18 +433,15 @@ const BookingPage = () => {
   const numBikes         = selectedModel === 'CFMoto700' ? 1 : (parseInt(formData.bikeQuantity) || 1);
   const totalRentalPrice = rentalPrice * numBikes;
 
-  // Promo applied to base rental before tax + fees
-  const promoDiscount    = appliedPromo ? appliedPromo.discountAmount : 0;
-  const discountedRental = Math.max(0, totalRentalPrice - promoDiscount);
-
-  const round2           = (n) => Math.round(n * 100) / 100;
-  const itbmsTax         = round2(discountedRental * 0.07);
-  const subtotalWithTax  = round2(discountedRental + itbmsTax);
-  const cardFee          = round2(subtotalWithTax * 0.035);
-  const totalWithAllFees = round2(subtotalWithTax + cardFee);
-  const totalDeposit     = 1000 * numBikes;
-  const downPayment      = round2(totalWithAllFees / 2);
-  const remainingPayment = round2(totalWithAllFees - downPayment);
+  // Promo applied to base rental before tax + fees (recomputed so that it follows
+  // the current total, e.g. after a model change)
+  const promoDiscount = appliedPromo
+    ? promoAmount(appliedPromo.discountType, appliedPromo.discountValue, totalRentalPrice)
+    : 0;
+  const {
+    discountedRental, itbmsTax, subtotalWithTax, cardFee,
+    totalWithAllFees, totalDeposit, downPayment, remainingPayment,
+  } = computeQuote({ rentalTotal: totalRentalPrice, promoDiscount, bikes: numBikes });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -468,16 +465,12 @@ const BookingPage = () => {
           phone:            formData.phone,
           country:          formData.country,
           downPayment,
-          totalRentalPrice: totalWithAllFees,
-          totalDeposit,
           startDate,
           endDate,
           bikeQuantity:    numBikes,
           motorcycleModel: selectedModel,
           pickupLocation:  selectedLocation,
-          calculatedDays:  calculateDays(),
           promoCode:       appliedPromo?.code ?? null,
-          promoDiscount:   promoDiscount > 0 ? promoDiscount : null,
           additionalRiders: additionalRiders.map(r => ({
             first_name: r.firstName,
             last_name:  r.lastName,
@@ -490,7 +483,14 @@ const BookingPage = () => {
           },
         }),
       });
-      const { url, error } = await response.json();
+      const { url, error, code } = await response.json();
+      if (code === 'PRICE_CHANGED' || code === 'PROMO_INVALID') {
+        const fresh = await fetchPricingData();
+        setPricingTables(fresh.pricing);
+        setPricingPeriods(fresh.periods);
+        setAppliedPromo(null);
+        throw new Error(t('priceChanged'));
+      }
       if (error) throw new Error(error);
       if (!url)  throw new Error(t('missingPaymentUrl'));
       window.location.href = url;
@@ -959,7 +959,7 @@ const BookingPage = () => {
                     </h3>
                     <PromoCodeInput
                       t={t}
-                      appliedPromo={appliedPromo}
+                      appliedPromo={appliedPromo && { ...appliedPromo, discountAmount: promoDiscount }}
                       onApply={setAppliedPromo}
                       onRemove={() => setAppliedPromo(null)}
                       totalBeforeDiscount={totalRentalPrice}

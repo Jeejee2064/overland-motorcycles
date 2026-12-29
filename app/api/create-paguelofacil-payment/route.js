@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
+import { quoteBooking } from '@/lib/booking-quote';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -23,21 +24,19 @@ export async function POST(request) {
       email,
       phone,
       country,
-      downPayment,
-      totalRentalPrice,
-      totalDeposit,
+      downPayment: displayedDownPayment, // only compared, never charged
+      promoCode,
       startDate,
       endDate,
       bikeQuantity,
       motorcycleModel,   // ← new field from booking page
       pickupLocation,    // ← 'Panama City' | 'Playa Coronado'
-      calculatedDays,
       additionalRiders = [],
       analytics = {},
     } = body;
 
     // Validate required fields
-    if (!firstName || !lastName || !email || !downPayment || !startDate || !endDate || !bikeQuantity || !motorcycleModel || !pickupLocation) {
+    if (!firstName || !lastName || !email || !startDate || !endDate || !bikeQuantity || !motorcycleModel || !pickupLocation) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -68,6 +67,24 @@ export async function POST(request) {
       );
     }
 
+    // Price computed here from the database: the browser's amounts are not trusted.
+    const priced = await quoteBooking(supabase, {
+      model: motorcycleModel, startDate, endDate, bikeQuantity, promoCode,
+    });
+    if (priced.error) {
+      return NextResponse.json({ error: priced.error, code: priced.code }, { status: priced.status });
+    }
+    const { days, bikes: bikeQty } = priced;
+    const { downPayment, totalWithAllFees, totalDeposit } = priced.quote;
+
+    // Never charge an amount other than the one the customer was shown.
+    if (Math.abs(Number(displayedDownPayment) - downPayment) > 0.01 || !Number.isFinite(Number(displayedDownPayment))) {
+      return NextResponse.json(
+        { error: 'The price has changed. Please check the new total.', code: 'PRICE_CHANGED' },
+        { status: 409 }
+      );
+    }
+
     // Hard server-side capacity gate — Coronado is a strict location match (only
     // Coronado-stationed bikes count), Panama City stays pooled/soft across the whole
     // fleet (matches current behavior). This runs before the booking row is ever
@@ -86,7 +103,7 @@ export async function POST(request) {
       console.error('❌ Availability check error:', availabilityError);
       return NextResponse.json({ error: 'Failed to verify availability' }, { status: 500 });
     }
-    if ((availableBikes ?? 0) < parseInt(bikeQuantity)) {
+    if ((availableBikes ?? 0) < bikeQty) {
       return NextResponse.json(
         { error: `Only ${availableBikes ?? 0} motorcycle(s) available for the selected dates.` },
         { status: 400 }
@@ -108,12 +125,12 @@ export async function POST(request) {
           country:           country || '',
           start_date:        startDate,
           end_date:          endDate,
-          bike_quantity:     parseInt(bikeQuantity),
+          bike_quantity:     bikeQty,
           motorcycle_model:  motorcycleModel,   // ← saved to DB
           pickup_location:   pickupLocation,    // ← saved to DB
-          down_payment:      Math.round(parseFloat(downPayment) * 100) / 100,
-          total_price:       Math.round(parseFloat(totalRentalPrice) * 100) / 100,
-          deposit:           parseFloat(totalDeposit),
+          down_payment:      downPayment,
+          total_price:       totalWithAllFees,
+          deposit:           totalDeposit,
           status:            'pending',
           payment_status:    'pending',
           paid:              false,
@@ -145,7 +162,7 @@ export async function POST(request) {
           booking_id:       booking.id,
           motorcycle_model: motorcycleModel,
           pickup_location:  pickupLocation,
-          total_price:      parseFloat(totalRentalPrice),
+          total_price:      totalWithAllFees,
         },
       });
     } catch (err) {
@@ -182,16 +199,15 @@ export async function POST(request) {
     const customFieldsHex = Buffer.from(JSON.stringify(customFields)).toString('hex');
 
     // 4️⃣ Build PaguéloFácil payload
-    const bikeQty = parseInt(bikeQuantity);
     const pagueloFacilData = {
       CCLW:       process.env.PAGUELOFACIL_CCLW,
-      CMTN:       parseFloat(downPayment).toFixed(2),
-      CDSC:       `Motorcycle Rental - ${firstName} ${lastName} - ${bikeQty} × ${modelLabel} for ${calculatedDays} days (Pickup: ${pickupLocation})`,
+      CMTN:       downPayment.toFixed(2),
+      CDSC:       `Motorcycle Rental - ${firstName} ${lastName} - ${bikeQty} × ${modelLabel} for ${days} days (Pickup: ${pickupLocation})`,
       RETURN_URL: returnUrlHex,
       PF_CF:      customFieldsHex,
       PARM_1:     booking.id,
       PARM_2:     uniqueToken,
-      PARM_3:     bikeQuantity.toString(),
+      PARM_3:     String(bikeQty),
       PARM_4:     startDate,
       PARM_5:     endDate,
       PARM_6:     email,

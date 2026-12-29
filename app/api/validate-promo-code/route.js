@@ -1,6 +1,8 @@
 // app/api/validate-promo-code/route.js
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { promoAmount } from '@/lib/pricing';
+import { findActivePromo } from '@/lib/booking-quote';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -15,23 +17,12 @@ export async function POST(req) {
       return NextResponse.json({ valid: false, error: 'No code provided.' });
     }
 
-    const { data, error } = await supabase
-      .from('promo_codes')
-      .select('*')
-      .eq('active', true)
-      .ilike('code', code.trim())
-      .single();
-
-    if (error || !data) {
+    const data = await findActivePromo(supabase, code);
+    if (!data) {
       return NextResponse.json({ valid: false, error: 'Invalid promo code.' });
     }
 
-    let discountAmount = 0;
-    if (data.discount_type === 'percentage') {
-      discountAmount = parseFloat(((totalBeforeDiscount * data.discount_value) / 100).toFixed(2));
-    } else {
-      discountAmount = parseFloat(Math.min(data.discount_value, totalBeforeDiscount).toFixed(2));
-    }
+    const discountAmount = promoAmount(data.discount_type, data.discount_value, totalBeforeDiscount);
 
     return NextResponse.json({
       valid: true,

@@ -395,6 +395,7 @@
     "availabilityError": "Sorry, only {available} {model}(s) available for the selected dates.",
     "availabilityErrorSubmit": "Sorry, only {available} {model}(s) available for these dates. Please adjust your selection or choose different dates.",
     "availabilityCheckFailed": "Unable to check availability. Please try again.",
+    "priceChanged": "The price or your promo code has changed. Please check the new total (re-enter your code if you had one) and try again.",
     "missingPaymentUrl": "Missing payment URL from server.",
     "bookingError": "There was an error processing your booking. Please try again or contact us.",
 

@@ -375,6 +375,7 @@
   "availabilityError": "Lo sentimos, solo hay {available} {model}(s) disponibles para las fechas seleccionadas.",
   "availabilityErrorSubmit": "Lo sentimos, solo hay {available} {model}(s) disponibles para estas fechas. Ajusta tu selección o elige otras fechas.",
   "availabilityCheckFailed": "No se pudo verificar la disponibilidad. Inténtalo nuevamente.",
+  "priceChanged": "El precio o tu código promocional ha cambiado. Revisa el nuevo total (vuelve a ingresar tu código si tenías uno) e inténtalo de nuevo.",
   "missingPaymentUrl": "Falta la URL de pago del servidor.",
   "bookingError": "Hubo un error al procesar tu reserva. Inténtalo nuevamente o contáctanos.",
 
