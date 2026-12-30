@@ -4,9 +4,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft, Lock, CheckCircle2, Minus, Plus, Pencil, RotateCcw,
-  MapPin, AlertTriangle, Check, Loader2,
+  MapPin, AlertTriangle, Check, Loader2, UserPlus, Users,
 } from 'lucide-react';
 import { DEFAULT_PRICING, fetchPricingData, tiersForRental, computeRentalPrice } from '@/lib/pricing';
+import CustomerPicker, { initials } from '@/components/admin/booking/CustomerPicker';
 
 const BACK_HREF = '/admin/ok?tab=bookings';
 
@@ -58,8 +59,10 @@ function Field({ label, htmlFor, required, error, children }) {
   );
 }
 
+const NO_CUSTOMER = { first_name: '', last_name: '', email: '', phone: '', country: '' };
+
 const EMPTY = {
-  type: 'hold',                // 'hold' | 'confirmed'
+  type: 'confirmed',           // 'confirmed' | 'hold'
   first_name: '', last_name: '', email: '', phone: '', country: '',
   pickup_location: 'Panama City',
   motorcycle_model: 'Himalayan',
@@ -76,6 +79,8 @@ export default function NewBookingPage({ role }) {
 
   const [form, setForm] = useState({ ...EMPTY, pickup_location: isCoronado ? 'Playa Coronado' : 'Panama City' });
   const [riders, setRiders] = useState([]);
+  const [customerMode, setCustomerMode] = useState(null); // null | 'new' | 'existing'
+  const [selected, setSelected] = useState(null);         // past customer picked from the list
   // Price overrides: null = follow the auto-calculated value.
   const [override, setOverride] = useState({ total: null, down: null, deposit: null });
   const [showPrice, setShowPrice] = useState(false);
@@ -102,6 +107,20 @@ export default function NewBookingPage({ role }) {
   const location = LOCATIONS.find((l) => l.value === form.pickup_location) || LOCATIONS[0];
   const qty = model.value === 'CFMoto700' ? 1 : form.bike_quantity;
   const days = daysBetween(form.start_date, form.end_date);
+
+  // Changing the answer never leaves the previous customer's details behind.
+  const chooseMode = (mode) => {
+    if (mode === customerMode) return;
+    if (selected) set(NO_CUSTOMER);
+    setSelected(null);
+    setCustomerMode(mode);
+  };
+  const selectCustomer = (c) => {
+    setSelected(c);
+    set(Object.fromEntries(Object.keys(NO_CUSTOMER).map((k) => [k, c[k]])));
+  };
+  const changeCustomer = () => { setSelected(null); set(NO_CUSTOMER); };
+  const showFields = customerMode === 'new' || !!selected;
 
   const handleLocation = (value) => {
     const cfg = LOCATIONS.find((l) => l.value === value);
@@ -161,7 +180,11 @@ export default function NewBookingPage({ role }) {
 
   // ── Validation (shown only after the first save attempt) ──
   const errors = {};
-  if (!form.first_name.trim() && !form.last_name.trim()) errors.name = 'Enter at least a name so you can find this booking later.';
+  if (!form.first_name.trim() && !form.last_name.trim()) {
+    errors.name = !customerMode ? 'Choose a new or a returning customer.'
+      : customerMode === 'existing' && !selected ? 'Pick a customer from the list.'
+      : 'Enter at least a name so you can find this booking later.';
+  }
   if (!form.start_date) errors.start = 'Pick a start date.';
   if (!form.end_date) errors.end = 'Pick an end date.';
   else if (form.start_date && form.end_date < form.start_date) errors.end = 'End date must be on or after the start date.';
@@ -185,7 +208,8 @@ export default function NewBookingPage({ role }) {
     setSubmitted(true);
     setServerError('');
     if (hasErrors) {
-      const id = errors.name ? 'nb-first' : errors.start ? 'nb-start' : errors.end ? 'nb-end' : 'nb-bikes';
+      const nameId = showFields ? 'nb-first' : customerMode ? 'nb-customer-search' : 'nb-mode-new';
+      const id = errors.name ? nameId : errors.start ? 'nb-start' : errors.end ? 'nb-end' : 'nb-bikes';
       document.getElementById(id)?.focus();
       return;
     }
@@ -235,6 +259,7 @@ export default function NewBookingPage({ role }) {
   const reset = () => {
     dirty.current = false;
     setForm({ ...EMPTY, pickup_location: isCoronado ? 'Playa Coronado' : 'Panama City' });
+    setCustomerMode(null); setSelected(null);
     setRiders([]); setOverride({ total: null, down: null, deposit: null });
     setSubmitted(false); setServerError(''); setCreated(null);
     window.scrollTo({ top: 0 });
@@ -304,14 +329,87 @@ export default function NewBookingPage({ role }) {
         <div className="grid lg:grid-cols-3 gap-6 items-start">
           <div className="lg:col-span-2 space-y-6 min-w-0">
 
-            {/* 1. Type */}
+            {/* 1. Customer */}
+            <Card title="Who is this booking for?">
+              <div className="grid grid-cols-2 gap-3 mb-5" role="radiogroup" aria-label="Customer">
+                {[
+                  { value: 'new', icon: <UserPlus size={18} />, title: 'New customer', text: 'Enter their details' },
+                  { value: 'existing', icon: <Users size={18} />, title: 'Returning customer', text: 'Pick from past bookings' },
+                ].map((o) => (
+                  <button key={o.value} id={`nb-mode-${o.value}`} type="button" role="radio" aria-checked={customerMode === o.value}
+                    onClick={() => chooseMode(o.value)}
+                    className={'text-left p-4 border-2 transition-colors focus-visible:ring-2 focus-visible:ring-yellow-400 outline-none ' +
+                      (customerMode === o.value ? 'border-yellow-400 bg-yellow-50' : 'border-gray-200 hover:border-gray-400')}>
+                    <div className="flex items-center gap-2 font-bold text-gray-900">{o.icon}{o.title}</div>
+                    <p className="text-sm text-gray-600 mt-1">{o.text}</p>
+                  </button>
+                ))}
+              </div>
+
+              {show('name') && !showFields && <p className="text-sm text-red-600 mb-3" role="alert">{show('name')}</p>}
+
+              {customerMode === 'existing' && !selected && <CustomerPicker onSelect={selectCustomer} />}
+
+              {selected && (
+                <div className="flex items-center gap-3 p-3 mb-4 bg-yellow-50 border border-yellow-300" role="status">
+                  <span aria-hidden="true" className="w-10 h-10 shrink-0 flex items-center justify-center bg-gray-900 text-yellow-400 text-sm font-bold">
+                    {initials(selected)}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-bold text-gray-900 truncate">{selected.name}</p>
+                    <p className="text-xs text-gray-600">{selected.rentals} past rental{selected.rentals !== 1 ? 's' : ''} · details filled in below</p>
+                  </div>
+                  <button type="button" onClick={changeCustomer}
+                    className="min-h-[44px] px-3 text-sm font-bold text-gray-800 underline underline-offset-4 hover:text-yellow-700 outline-none focus-visible:ring-2 focus-visible:ring-yellow-400">
+                    Change
+                  </button>
+                </div>
+              )}
+
+              {showFields && (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Field label="First name" htmlFor="nb-first" required error={show('name')}>
+                    <input id="nb-first" autoFocus={customerMode === 'new'} type="text" autoComplete="off" value={form.first_name}
+                      aria-invalid={!!show('name')} onChange={(e) => set({ first_name: e.target.value })}
+                      className={inputCls} placeholder="John" />
+                  </Field>
+                  <Field label="Last name" htmlFor="nb-last">
+                    <input id="nb-last" type="text" autoComplete="off" value={form.last_name}
+                      onChange={(e) => set({ last_name: e.target.value })} className={inputCls} placeholder="Doe" />
+                  </Field>
+                  <Field label="Email" htmlFor="nb-email">
+                    <input id="nb-email" type="email" inputMode="email" autoComplete="off" value={form.email}
+                      onChange={(e) => set({ email: e.target.value })} className={inputCls} placeholder="Add when known" />
+                  </Field>
+                  <Field label="Phone" htmlFor="nb-phone">
+                    <input id="nb-phone" type="tel" autoComplete="off" value={form.phone}
+                      onChange={(e) => set({ phone: e.target.value })} className={inputCls} placeholder="Add when known" />
+                  </Field>
+                  <Field label="Country" htmlFor="nb-country">
+                    <input id="nb-country" type="text" autoComplete="off" value={form.country}
+                      onChange={(e) => set({ country: e.target.value })} className={inputCls} />
+                  </Field>
+                  <Field label="How did they find us?" htmlFor="nb-hear">
+                    <select id="nb-hear" value={form.hear_about_us} onChange={(e) => set({ hear_about_us: e.target.value })} className={inputCls}>
+                      <option value="walk-in">Walk-in</option>
+                      <option value="google">Google</option>
+                      <option value="social-media">Social media</option>
+                      <option value="referral">Referral</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </Field>
+                </div>
+              )}
+            </Card>
+
+            {/* 2. Type */}
             <Card title="What are you creating?">
               <div className="grid sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Booking type">
                 {[
-                  { value: 'hold', icon: <Lock size={18} />, title: 'Hold bikes',
-                    text: 'Waiting for the customer to confirm. Blocks the bikes, no details required.' },
                   { value: 'confirmed', icon: <CheckCircle2 size={18} />, title: 'Confirmed booking',
                     text: 'The customer has confirmed. You can record payments already received.' },
+                  { value: 'hold', icon: <Lock size={18} />, title: 'Hold bikes',
+                    text: 'Waiting for the customer to confirm. Blocks the bikes, no details required.' },
                 ].map((o) => (
                   <button key={o.value} type="button" role="radio" aria-checked={form.type === o.value}
                     onClick={() => set({ type: o.value })}
@@ -323,42 +421,6 @@ export default function NewBookingPage({ role }) {
                     <p className="text-sm text-gray-600 mt-1">{o.text}</p>
                   </button>
                 ))}
-              </div>
-            </Card>
-
-            {/* 2. Customer */}
-            <Card title="Customer" hint={isHold ? 'A name is enough to hold the bikes.' : 'Contact details are optional and can be added later.'}>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="First name" htmlFor="nb-first" required error={show('name')}>
-                  <input id="nb-first" autoFocus type="text" autoComplete="off" value={form.first_name}
-                    aria-invalid={!!show('name')} onChange={(e) => set({ first_name: e.target.value })}
-                    className={inputCls} placeholder="John" />
-                </Field>
-                <Field label="Last name" htmlFor="nb-last">
-                  <input id="nb-last" type="text" autoComplete="off" value={form.last_name}
-                    onChange={(e) => set({ last_name: e.target.value })} className={inputCls} placeholder="Doe" />
-                </Field>
-                <Field label="Email" htmlFor="nb-email">
-                  <input id="nb-email" type="email" inputMode="email" autoComplete="off" value={form.email}
-                    onChange={(e) => set({ email: e.target.value })} className={inputCls} placeholder="Add when known" />
-                </Field>
-                <Field label="Phone" htmlFor="nb-phone">
-                  <input id="nb-phone" type="tel" autoComplete="off" value={form.phone}
-                    onChange={(e) => set({ phone: e.target.value })} className={inputCls} placeholder="Add when known" />
-                </Field>
-                <Field label="Country" htmlFor="nb-country">
-                  <input id="nb-country" type="text" autoComplete="off" value={form.country}
-                    onChange={(e) => set({ country: e.target.value })} className={inputCls} />
-                </Field>
-                <Field label="How did they find us?" htmlFor="nb-hear">
-                  <select id="nb-hear" value={form.hear_about_us} onChange={(e) => set({ hear_about_us: e.target.value })} className={inputCls}>
-                    <option value="walk-in">Walk-in</option>
-                    <option value="google">Google</option>
-                    <option value="social-media">Social media</option>
-                    <option value="referral">Referral</option>
-                    <option value="other">Other</option>
-                  </select>
-                </Field>
               </div>
             </Card>
 
