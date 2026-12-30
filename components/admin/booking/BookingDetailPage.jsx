@@ -333,6 +333,16 @@ export default function BookingDetailPage({ bookingId, role }) {
     }
   };
 
+  // Signed link that opens the booking form with this customer's details filled in.
+  const copyRebookLink = async () => {
+    try {
+      const data = await api(`/api/admin/bookings/${bookingId}/rebook-link`, {}, 'Failed to generate link');
+      await copyText('rebook', data.url, 'Re-booking link copied!');
+    } catch (e) {
+      notify('Error: ' + e.message, 'error');
+    }
+  };
+
   // One security-deposit link per motorcycle (same flow as the payment mail, without sending it).
   const copyDepositLink = async (i) => {
     try {
@@ -828,6 +838,11 @@ export default function BookingDetailPage({ bookingId, role }) {
                     className="w-full flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 text-gray-900 hover:border-yellow-500 hover:text-yellow-600 font-bold uppercase text-sm transition">
                     {copied === 'customer' ? <Check size={15} className="text-green-600" /> : <Share2 size={15} />}
                     Copy customer link
+                  </button>
+                  <button onClick={copyRebookLink}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 text-gray-900 hover:border-yellow-500 hover:text-yellow-600 font-bold uppercase text-sm transition">
+                    {copied === 'rebook' ? <Check size={15} className="text-green-600" /> : <Share2 size={15} />}
+                    Copy re-booking link
                   </button>
                   {!isCoronado && Array.from({ length: booking.bike_quantity || 1 }).map((_, i) => (
                     (booking.auth_count || 0) > i ? null : (

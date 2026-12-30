@@ -14,6 +14,8 @@ import Navigation from '../../../components/Navigation';
 import Footer from '../../../components/Footer';
 import BookingCalendar from '../../../components/BookingCalendar';
 import CFMotoCalendar from '../../../components/CFMotoCalendar';
+import RebookRequest from '../../../components/booking/RebookRequest';
+import { useRebookPrefill } from '../../../components/booking/useRebookPrefill';
 import { checkBikesAvailableByModel } from '@/lib/supabase/bookings';
 import { DEFAULT_PRICING, fetchPricingData, tiersForRental, computeRentalPrice, computeQuote, promoAmount } from '@/lib/pricing';
 import { trackEvent, getSessionId, getVisitorId } from '@/lib/analytics/track';
@@ -263,6 +265,16 @@ const BookingPage = () => {
   });
 
   const searchParams = useSearchParams();
+
+  // Returning customer arriving through a "book again" link.
+  const rebook = useRebookPrefill((customer) => setFormData(prev => ({ ...prev, ...customer })));
+  const forgetCustomer = () => {
+    setFormData(prev => ({ ...prev, firstName: '', lastName: '', email: '', phone: '', country: '' }));
+    rebook.reset();
+  };
+  const rebookSelection = {
+    location: selectedLocation, model: selectedModel, start: startDate, end: endDate, bikes: formData.bikeQuantity,
+  };
 
   useEffect(() => {
     const start    = searchParams.get('start');
@@ -536,6 +548,20 @@ const BookingPage = () => {
         <div className="w-full max-w-4xl">
           <ProgressDots currentStep={currentStep} totalSteps={6} />
 
+          {rebook.status === 'prefilled' && (
+            <div role="status" className="mb-4 rounded-xl border border-green-500/40 bg-green-500/10 px-4 py-3 text-sm text-green-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span>{t('rebookWelcome', { name: rebook.name })}</span>
+              <button type="button" onClick={forgetCustomer} className="text-xs text-gray-300 underline underline-offset-4 hover:text-white">
+                {t('rebookNotMe')}
+              </button>
+            </div>
+          )}
+          {rebook.status === 'invalid' && (
+            <div role="alert" className="mb-4 rounded-xl border border-yellow-500/50 bg-yellow-500/10 px-4 py-3 text-sm text-yellow-300">
+              {t('rebookInvalid')}
+            </div>
+          )}
+
           <AnimatePresence mode="wait">
 
             {/* ── STEP 1: Pickup Location ── */}
@@ -567,6 +593,8 @@ const BookingPage = () => {
                     </motion.button>
                   ))}
                 </div>
+
+                {rebook.status !== 'prefilled' && <RebookRequest selection={rebookSelection} />}
 
                 <motion.button onClick={() => setCurrentStep(2)} disabled={!canProceedStep2}
                   whileHover={canProceedStep2 ? { scale: 1.02 } : {}} whileTap={canProceedStep2 ? { scale: 0.98 } : {}}
@@ -771,6 +799,8 @@ const BookingPage = () => {
                   <h2 className="text-2xl md:text-3xl font-black text-white mb-2">{t('step4Title')}</h2>
                   <p className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto">{t('step4Subtitle')}</p>
                 </div>
+
+                {rebook.status !== 'prefilled' && <RebookRequest selection={rebookSelection} initialEmail={formData.email} />}
 
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
                   {[

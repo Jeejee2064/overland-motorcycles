@@ -334,6 +334,14 @@
   },
 
   "BookingPage": {
+    "rebookPrompt": "¿Ya viajaste con nosotros? Completa tus datos en un clic",
+    "rebookHelp": "Escribe el email con el que reservaste y te enviaremos un enlace con tus datos ya completados.",
+    "rebookSend": "Enviarme el enlace",
+    "rebookSent": "Si hay una reserva con este email, el enlace va en camino. Es válido durante 24 horas (revisa tu carpeta de spam).",
+    "rebookError": "No pudimos enviar el enlace. Completa el formulario, por favor.",
+    "rebookWelcome": "¡Qué bueno verte de nuevo, {name}! Tus datos ya están completados, revísalos antes de pagar.",
+    "rebookNotMe": "¿No eres tú? Borrar datos",
+    "rebookInvalid": "Este enlace ha caducado o no es válido. Pide uno nuevo abajo o completa el formulario.",
     "promoPlaceholder": "Código promocional",
     "removePromo": "Quitar código promocional",
   "heroTitle": "Reserva tu Aventura",
@@ -553,7 +561,7 @@
     "section1Title": "1. Información que recopilamos",
     "section1Content": "Recopilamos información personal necesaria para el proceso de alquiler, incluyendo nombre, dirección, teléfono, correo electrónico, copia del permiso de conducir y datos de pago. Esta información es esencial para procesar la reserva y cumplir con los requisitos legales.",
     "section2Title": "2. Uso de la información",
-    "section2Content": "Usamos tu información para: (a) Procesar y confirmar tu reserva de moto. (b) Gestionar el depósito y el proceso de devolución. (c) Cumplir con obligaciones legales y de seguros. (d) Comunicarnos contigo sobre tu alquiler o futuras promociones (si has dado tu consentimiento).",
+    "section2Content": "Usamos tu información para: (a) Procesar y confirmar tu reserva de moto. (b) Gestionar el depósito y el proceso de devolución. (c) Cumplir con obligaciones legales y de seguros. (d) Comunicarnos contigo sobre tu alquiler o futuras promociones (si has dado tu consentimiento). (e) Completar tus datos si vuelves a reservar, mediante un enlace personal enviado a tu email.",
     "section3Title": "3. Seguridad y almacenamiento",
     "section3Content": "Tomamos medidas técnicas y organizativas razonables para proteger tu información personal contra acceso no autorizado, divulgación, alteración o destrucción. Tu información está almacenada de forma segura.",
     "section4Title": "4. Contacto",

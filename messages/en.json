@@ -354,6 +354,14 @@
   },
     
   "BookingPage": {
+    "rebookPrompt": "Already rode with us? Fill in your details in one click",
+    "rebookHelp": "Enter the email you booked with and we'll send you a link with your details filled in.",
+    "rebookSend": "Send me the link",
+    "rebookSent": "If we have a booking under this email, the link is on its way. It works for 24 hours (check your spam folder).",
+    "rebookError": "We couldn't send the link. Please fill in the form instead.",
+    "rebookWelcome": "Welcome back {name}! Your details are filled in — just check them before paying.",
+    "rebookNotMe": "Not you? Clear the details",
+    "rebookInvalid": "This link has expired or is not valid. You can ask for a new one below or fill in the form.",
     "promoPlaceholder": "Promo code",
     "removePromo": "Remove promo code",
     "heroTitle": "Book Your Adventure",
@@ -584,7 +592,7 @@
     "section1Title": "1. Information We Collect",
     "section1Content": "We collect personal information necessary for the rental process, including your name, address, phone number, email, copy of your driver’s license, and payment details. This information is essential to process the reservation and comply with legal requirements.",
     "section2Title": "2. Use of Information",
-    "section2Content": "We use your information to: (a) Process and confirm your motorcycle reservation. (b) Manage the deposit and return process. (c) Comply with legal and insurance obligations. (d) Communicate with you about your rental or future promotions (if you have given consent).",
+    "section2Content": "We use your information to: (a) Process and confirm your motorcycle reservation. (b) Manage the deposit and return process. (c) Comply with legal and insurance obligations. (d) Communicate with you about your rental or future promotions (if you have given consent). (e) Pre-fill your details if you book again, through a personal link sent to your email.",
     "section3Title": "3. Security and Storage",
     "section3Content": "We take reasonable technical and organizational security measures to protect your personal information against unauthorized access, disclosure, alteration, or destruction. Your information is stored securely.",
     "section4Title": "4. Contact",

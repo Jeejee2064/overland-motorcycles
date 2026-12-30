@@ -335,6 +335,14 @@
     "siteName": "Location de Motos Panama"
   },
 "BookingPage": {
+    "rebookPrompt": "Déjà venu chez nous ? Remplissez vos informations en un clic",
+    "rebookHelp": "Saisissez l'email utilisé lors de votre réservation : nous vous envoyons un lien avec vos informations déjà remplies.",
+    "rebookSend": "Recevoir le lien",
+    "rebookSent": "Si une réservation existe avec cet email, le lien est en route. Il est valable 24 heures (pensez à vérifier vos spams).",
+    "rebookError": "Impossible d'envoyer le lien. Veuillez remplir le formulaire.",
+    "rebookWelcome": "Content de vous revoir {name} ! Vos informations sont remplies, vérifiez-les avant de payer.",
+    "rebookNotMe": "Ce n'est pas vous ? Effacer",
+    "rebookInvalid": "Ce lien a expiré ou n'est pas valide. Demandez-en un nouveau ci-dessous ou remplissez le formulaire.",
     "promoPlaceholder": "Code promo",
     "removePromo": "Retirer le code promo",
   "heroTitle": "Réservez votre Aventure",
@@ -555,7 +563,7 @@
     "section1Title": "1. Informations collectées",
     "section1Content": "Nous collectons les informations nécessaires à la location : nom, adresse, téléphone, email, copie du permis et détails de paiement.",
     "section2Title": "2. Utilisation des informations",
-    "section2Content": "Nous utilisons vos informations pour : (a) traiter et confirmer votre réservation, (b) gérer le dépôt et le retour, (c) respecter obligations légales et assurances, (d) communiquer pour promotions si consentement donné.",
+    "section2Content": "Nous utilisons vos informations pour : (a) traiter et confirmer votre réservation, (b) gérer le dépôt et le retour, (c) respecter obligations légales et assurances, (d) communiquer pour promotions si consentement donné. (e) pré-remplir vos informations si vous réservez à nouveau, via un lien personnel envoyé par email.",
     "section3Title": "3. Sécurité et stockage",
     "section3Content": "Nous prenons des mesures techniques et organisationnelles pour protéger vos informations contre accès, divulgation ou altération non autorisés.",
     "section4Title": "4. Contact",

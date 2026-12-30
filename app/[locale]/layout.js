@@ -2,7 +2,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import './globals.css';
-import { Analytics } from "@vercel/analytics/next"
+import VercelAnalytics from "../../components/Analytics/VercelAnalytics"
 import WhatsApp from '@/components/Whatsapp';
 import PageTracker from '@/components/Analytics/PageTracker';
 const locales = ['en', 'es', 'pt', 'fr'];
@@ -316,7 +316,7 @@ export default async function RootLayout({ children, params }) {
         <NextIntlClientProvider messages={messages}>
           {children}
           <WhatsApp />
-          <Analytics/>
+          <VercelAnalytics />
           <PageTracker />
         </NextIntlClientProvider>
       </body>

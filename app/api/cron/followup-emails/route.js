@@ -6,6 +6,7 @@ import {
   followUpSubject,
   generateFollowUpEmailHTML,
 } from '@/lib/emails/followUpEmail';
+import { buildRebookUrl } from '@/lib/rebook-token';
 
 export const runtime = 'nodejs';
 
@@ -59,7 +60,9 @@ export async function GET(request) {
           from:    process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
           to:      [booking.email],
           subject: followUpSubject(lang),
-          html:    generateFollowUpEmailHTML(booking, lang),
+          html:    generateFollowUpEmailHTML(booking, lang, {
+            rebookUrl: buildRebookUrl(booking.id, { locale: lang }),
+          }),
         });
 
         await supabase
